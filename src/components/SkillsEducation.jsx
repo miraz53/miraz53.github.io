@@ -1,4 +1,34 @@
-export default function SkillsEducation({ education, skills, certifications }) {
+import { useState } from 'react'
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  Code2,
+  Droplets,
+  GraduationCap,
+  Map,
+  Satellite,
+  ThermometerSun,
+} from 'lucide-react'
+
+function SkillCategoryIcon({ icon }) {
+  if (icon === 'map') return <Map size={20} strokeWidth={1.85} />
+  if (icon === 'satellite') return <Satellite size={20} strokeWidth={1.85} />
+  if (icon === 'thermometer') return <ThermometerSun size={20} strokeWidth={1.85} />
+  if (icon === 'code') return <Code2 size={20} strokeWidth={1.85} />
+  if (icon === 'droplets') return <Droplets size={20} strokeWidth={1.85} />
+  return <BookOpen size={20} strokeWidth={1.85} />
+}
+
+export default function SkillsEducation({ education, skills, achievements }) {
+  const [activeCategory, setActiveCategory] = useState('All')
+
+  const categoryNames = ['All', ...skills.map((s) => s.category)]
+  const visibleSkills =
+    activeCategory === 'All'
+      ? skills
+      : skills.filter((s) => s.category === activeCategory)
+
   return (
     <section className="section page-section">
       <div className="container">
@@ -8,58 +38,129 @@ export default function SkillsEducation({ education, skills, certifications }) {
           <span>Skills</span>
         </div>
 
-        <div className="section-header">
-          <span className="section-index">05 // CREDENTIALS</span>
-          <h1 className="page-title">Education, Technical Skills &amp; Training</h1>
+        <div className="section-header section-header-row">
+          <div>
+            <span className="section-index">06 // TECHNICAL COMPETENCIES &amp; CREDENTIALS</span>
+            <h1 className="page-title">Technical Skills, Education &amp; Certifications</h1>
+            <p className="section-subtitle">
+              Geospatial software, cloud remote sensing, statistical modeling packages, and
+              laboratory soil-hydrology methods grounded in verified degrees and projects.
+            </p>
+          </div>
+          <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap' }}>
+            <a href="#/education" className="btn btn-secondary btn-sm">
+              <GraduationCap size={15} />
+              Full Education
+            </a>
+            <a href="#/achievements" className="btn btn-secondary btn-sm">
+              <Award size={15} />
+              All Credentials
+            </a>
+          </div>
         </div>
 
-        <div className="edu-skills-grid">
-          <div className="edu-column">
-            <h3 className="subsection-heading">Academic Degrees</h3>
-            <div className="stack-list">
-              {education.map((edu) => (
-                <article key={edu.id} className="card edu-card">
-                  <div className="project-meta-top">
-                    <span className="mono-label accent-text">{edu.institution}</span>
-                    <span className="mono-date">{edu.period}</span>
-                  </div>
-                  <h4 className="card-title">{edu.degree}</h4>
-                  <p className="timeline-org">{edu.location}</p>
-                  <p className="card-text">{edu.details}</p>
-                </article>
-              ))}
+        {/* Category Filter Chips */}
+        <div className="filter-group" style={{ marginBottom: '1.5rem' }} role="tablist" aria-label="Filter skill categories">
+          {categoryNames.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === cat}
+              className={`filter-btn ${activeCategory === cat ? 'active' : ''}`}
+              onClick={() => setActiveCategory(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {/* Technical Skills Grid */}
+        <div className="skills-grid">
+          {visibleSkills.map((group) => (
+            <article
+              key={group.id}
+              className={`card card-glow skill-card grad-${group.gradient || 'teal'}`}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+                <div className="icon-box">
+                  <SkillCategoryIcon icon={group.icon} />
+                </div>
+                <div>
+                  <h2 className="card-title">{group.category}</h2>
+                  <p className="card-text" style={{ fontSize: '0.84rem' }}>
+                    {group.summary}
+                  </p>
+                </div>
+              </div>
+
+              <div className="tag-list">
+                {group.items.map((item) => (
+                  <span key={item} className="tech-tag">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Linked Education & Achievements Summary */}
+        <div className="about-editorial-grid" style={{ marginTop: '2.75rem', marginBottom: 0 }}>
+          <div className="card grad-ocean">
+            <div className="ri-card-header" style={{ marginBottom: '0.85rem' }}>
+              <div>
+                <span className="mono-label">Academic Qualifications</span>
+                <h2 className="subsection-heading" style={{ marginTop: '0.2rem', marginBottom: 0 }}>
+                  Education Summary
+                </h2>
+              </div>
+              <a href="#/education" className="inline-link">
+                Coursework &amp; Details <ArrowRight size={14} />
+              </a>
             </div>
 
-            <h3 className="subsection-heading cert-heading">Selected Training &amp; Certifications</h3>
-            <div className="cert-list">
-              {certifications.map((cert) => (
-                <div key={cert.title} className="cert-row">
-                  <div>
-                    <div className="cert-title">{cert.title}</div>
-                    <div className="cert-issuer">{cert.issuer}</div>
+            {education.map((edu) => (
+              <div key={edu.id} className="journey-mini-item">
+                <div>
+                  <div className="mono-date">{edu.period}</div>
+                  <div style={{ fontWeight: 700, fontSize: '0.96rem', marginTop: '0.15rem' }}>
+                    {edu.degree}
                   </div>
-                  <span className="mono-date">{cert.date}</span>
+                  <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+                    {edu.institution} · {edu.status}
+                  </div>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
 
-          <div className="skills-column">
-            <h3 className="subsection-heading">Technical Competencies</h3>
-            <div className="stack-list">
-              {skills.map((group) => (
-                <article key={group.category} className="card skill-card">
-                  <h4 className="card-title">{group.category}</h4>
-                  <div className="tag-list">
-                    {group.items.map((skill) => (
-                      <span key={skill} className="tech-tag">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </article>
-              ))}
+          <div className="card grad-indigo">
+            <div className="ri-card-header" style={{ marginBottom: '0.85rem' }}>
+              <div>
+                <span className="mono-label">Recognition &amp; Training</span>
+                <h2 className="subsection-heading" style={{ marginTop: '0.2rem', marginBottom: 0 }}>
+                  Selected Certifications
+                </h2>
+              </div>
+              <a href="#/achievements" className="inline-link">
+                View All ({achievements.length}) <ArrowRight size={14} />
+              </a>
             </div>
+
+            {achievements.slice(0, 4).map((cert) => (
+              <div key={cert.id} className="journey-mini-item">
+                <div>
+                  <div className="mono-date">{cert.date} · {cert.category}</div>
+                  <div style={{ fontWeight: 600, fontSize: '0.92rem', marginTop: '0.15rem' }}>
+                    {cert.title}
+                  </div>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                    {cert.issuer}
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

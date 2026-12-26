@@ -1,44 +1,82 @@
 import { useState } from 'react'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Award,
+  BookOpen,
+  Briefcase,
+  Check,
+  Compass,
+  Copy,
+  Download,
+  GraduationCap,
+  Layers,
+  Mail,
+  MapPin,
+  Microscope,
+  Send,
+  User,
+} from 'lucide-react'
 import { resolveAssetUrl } from '../utils/assetUrl'
+import { GitHubGlyph, LinkedInGlyph, TopographicBackdrop } from './ResearchVisuals'
 
-const PAGE_DIRECTORY = [
+const DIRECTORY_CARDS = [
   {
     href: '#/about',
     code: '01',
-    title: 'About & Research Interests',
-    desc: 'Academic narrative and core themes in GIS, climate-edaphic modeling, hydrology, and remote sensing.',
+    title: 'About & Academic Profile',
+    desc: 'Academic trajectory, verified credit metrics, referees, and research orientation.',
+    gradient: 'grad-indigo',
+    Icon: User,
+  },
+  {
+    href: '#/research',
+    code: '02',
+    title: 'Research Themes (RI-01–04)',
+    desc: 'Climate-edaphic crop modeling, satellite remote sensing, watershed hydrology, and soil biogeochemistry.',
+    gradient: 'grad-cyan',
+    Icon: Microscope,
   },
   {
     href: '#/projects',
-    code: '02',
+    code: '03',
     title: 'Research & Projects',
-    desc: 'Filterable thesis work, spatial assessments, cartography outputs, and technical reports.',
+    desc: 'Filterable thesis work, GIS spatial assessments, map figures, and technical reports.',
+    gradient: 'grad-emerald',
+    Icon: Compass,
   },
   {
     href: '#/publications',
-    code: '03',
+    code: '04',
     title: 'Publications & Peer Review',
-    desc: 'M.Sc. and B.Sc. thesis abstracts alongside Springer Nature journal peer-review credentials.',
+    desc: 'M.Sc. & B.Sc. theses, technical GIS reports, APA citation copy, and Springer Nature peer review.',
+    gradient: 'grad-ocean',
+    Icon: BookOpen,
   },
   {
     href: '#/experience',
-    code: '04',
-    title: 'Experience',
-    desc: 'Environment, Disaster & Climate operations at GPAD Ltd and university leadership roles.',
+    code: '05',
+    title: 'Professional Experience',
+    desc: 'Environment, Disaster & Climate appointments at GPAD Ltd and university leadership.',
+    gradient: 'grad-blue',
+    Icon: Briefcase,
   },
   {
     href: '#/skills',
-    code: '05',
-    title: 'Skills, Education & Training',
-    desc: 'Degrees at Jahangirnagar & Khulna University, modeling stack (R, MaxEnt, GEE), and Esri training.',
-  },
-  {
-    href: '#/contact',
     code: '06',
-    title: 'Contact',
-    desc: 'Direct academic email, CV download, LinkedIn, and ORCID correspondence details.',
+    title: 'Education, Skills & Credentials',
+    desc: 'Degrees, M.Sc. coursework syllabus, spatial modeling tools, and Esri/Google training.',
+    gradient: 'grad-violet',
+    Icon: GraduationCap,
   },
 ]
+
+function SocialIcon({ id }) {
+  if (id === 'email') return <Mail size={14} strokeWidth={1.9} />
+  if (id === 'linkedin') return <LinkedInGlyph size={14} />
+  if (id === 'github') return <GitHubGlyph size={14} />
+  return <Award size={14} strokeWidth={1.9} />
+}
 
 export default function Hero({ profile }) {
   const [copied, setCopied] = useState(false)
@@ -59,40 +97,59 @@ export default function Hero({ profile }) {
   return (
     <>
       <section className="hero-section">
+        <TopographicBackdrop />
+
         <div className="container hero-grid">
           <div className="hero-content">
-            <div className="eyebrow-row">
-              <span className="mono-badge">Academic Portfolio</span>
-              <span className="location-label">{profile.location}</span>
+            <div className="hero-status-row">
+              <span className="status-pill">
+                <span className="status-dot" aria-hidden="true" />
+                {profile.availability}
+              </span>
+              <span className="coord-pill">
+                <MapPin size={13} strokeWidth={2} />
+                {profile.coordinates}
+              </span>
             </div>
 
             <h1 className="hero-title">{profile.name}</h1>
-            <p className="hero-headline">{profile.headline}</p>
+            <p className="hero-headline">
+              {profile.headline}{' '}
+              <span className="serif-accent">— Spatial &amp; Climate-Soil Systems</span>
+            </p>
             <p className="hero-summary">{profile.summary}</p>
 
             <div className="hero-cta-row">
+              <a href="#/projects" className="btn btn-primary">
+                <Compass size={17} strokeWidth={2} />
+                Explore Research
+                <ArrowRight size={16} strokeWidth={2} />
+              </a>
               <a
                 href={resolveAssetUrl(profile.cvUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-primary"
+                className="btn btn-secondary"
               >
-                Download Academic CV
+                <Download size={16} strokeWidth={2} />
+                Download CV
               </a>
-              <a href="#/contact" className="btn btn-secondary">
-                Contact Me
+              <a href="#/contact" className="btn btn-ghost">
+                <Send size={15} strokeWidth={1.9} />
+                Contact
               </a>
               <button
                 type="button"
                 onClick={handleCopyEmail}
                 className="btn btn-ghost"
-                title="Copy email address"
+                title="Copy primary email address"
               >
+                {copied ? <Check size={15} strokeWidth={2} /> : <Copy size={15} strokeWidth={1.9} />}
                 {copied ? 'Email Copied' : 'Copy Email'}
               </button>
             </div>
 
-            <div className="quick-links" aria-label="Academic and contact profiles">
+            <div className="quick-links" aria-label="Academic and professional profiles">
               {activeSocials.map((link) => {
                 const isExternal = link.url.startsWith('http')
                 return (
@@ -103,15 +160,16 @@ export default function Hero({ profile }) {
                     rel={isExternal ? 'noopener noreferrer' : undefined}
                     className="quick-link-pill"
                   >
-                    {link.label}
-                    <span aria-hidden="true">↗</span>
+                    <SocialIcon id={link.id} />
+                    <span>{link.label}</span>
+                    <ArrowUpRight size={12} strokeWidth={2} />
                   </a>
                 )
               })}
             </div>
           </div>
 
-          <aside className="hero-card" aria-label="Research profile summary">
+          <aside className="hero-card card-glow" aria-label="Researcher profile summary">
             <div className="hero-portrait-header">
               {profile.photoUrl && (
                 <div className="hero-portrait-frame">
@@ -123,15 +181,18 @@ export default function Hero({ profile }) {
                 </div>
               )}
               <div className="hero-portrait-meta">
-                <span className="mono-label accent-text">RESEARCHER PROFILE</span>
+                <span className="mono-label" style={{ color: 'var(--accent-primary)' }}>
+                  Researcher Profile
+                </span>
                 <div className="hero-card-name">{profile.name}</div>
                 <div className="hero-card-affil">
-                  M.Sc. in GIS, Jahangirnagar University
+                  {profile.designation}
                   <br />
-                  B.Sc. (Hons.), Khulna University
+                  {profile.location}
                 </div>
               </div>
             </div>
+
             <dl className="snapshot-list">
               {profile.quickHighlights.map((item) => (
                 <div key={item.label} className="snapshot-item">
@@ -154,7 +215,8 @@ export default function Hero({ profile }) {
                       className="orcid-link mono-text"
                     >
                       <span className="orcid-icon" aria-hidden="true">iD</span>
-                      {orcidId} ↗
+                      <span>{orcidId}</span>
+                      <ArrowUpRight size={13} />
                     </a>
                   </dd>
                 </div>
@@ -166,20 +228,41 @@ export default function Hero({ profile }) {
 
       <section className="section">
         <div className="container">
-          <div className="section-header">
-            <span className="section-index">PORTFOLIO DIRECTORY</span>
-            <h2 className="section-title">Explore Academic Sections</h2>
+          <div className="section-header section-header-row">
+            <div>
+              <span className="section-index">PORTFOLIO ARCHITECTURE</span>
+              <h2 className="section-title">Navigate Academic Dossier</h2>
+              <p className="section-subtitle">
+                Dedicated pages structured for graduate admissions committees, prospective supervisors,
+                and geospatial research partners.
+              </p>
+            </div>
+            <div className="quick-links">
+              <a href="#/education" className="quick-link-pill">
+                <GraduationCap size={13} />
+                Education
+              </a>
+              <a href="#/achievements" className="quick-link-pill">
+                <Layers size={13} />
+                Certifications
+              </a>
+            </div>
           </div>
 
           <div className="directory-grid">
-            {PAGE_DIRECTORY.map((item) => (
-              <a key={item.href} href={item.href} className="card directory-card">
+            {DIRECTORY_CARDS.map(({ href, code, title, desc, gradient, Icon }) => (
+              <a key={href} href={href} className={`card card-glow directory-card ${gradient}`}>
                 <div className="directory-top">
-                  <span className="mono-label accent-text">{item.code}</span>
-                  <span className="directory-arrow" aria-hidden="true">→</span>
+                  <div className="icon-box">
+                    <Icon size={20} strokeWidth={1.85} />
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <span className="mono-label">{code}</span>
+                    <ArrowRight size={16} className="directory-arrow" />
+                  </div>
                 </div>
-                <h3 className="card-title">{item.title}</h3>
-                <p className="card-text">{item.desc}</p>
+                <h3 className="card-title">{title}</h3>
+                <p className="card-text">{desc}</p>
               </a>
             ))}
           </div>

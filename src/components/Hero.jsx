@@ -238,6 +238,10 @@ export default function Hero({ profile }) {
               </p>
             </div>
             <div className="quick-links">
+              <a href="#/portfolio" className="quick-link-pill">
+                <Compass size={13} />
+                Map Portfolio
+              </a>
               <a href="#/education" className="quick-link-pill">
                 <GraduationCap size={13} />
                 Education

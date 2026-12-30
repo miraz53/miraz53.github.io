@@ -11,6 +11,7 @@ import Experience from './components/Experience'
 import EducationPage from './components/EducationPage'
 import SkillsEducation from './components/SkillsEducation'
 import AchievementsPage from './components/AchievementsPage'
+import PortfolioPage from './components/PortfolioPage'
 import Contact from './components/Contact'
 import NotFound from './components/NotFound'
 import Footer from './components/Footer'
@@ -40,6 +41,11 @@ const ROUTE_META = {
     title: 'Project Brief | MD. Miraz Hossain',
     description:
       'Detailed methodology, research question, objectives, data sources, and findings.',
+  },
+  portfolio: {
+    title: 'Cartographic Portfolio | MD. Miraz Hossain',
+    description:
+      'Visual GIS and remote sensing map gallery featuring Sylhet ECA, Ispahani master plan, urban heat (UTFVI), GIZ climate risk, UAV/RTK, and M.Sc. research plates.',
   },
   publications: {
     title: 'Publications & Peer Review | MD. Miraz Hossain',
@@ -172,6 +178,8 @@ export default function App() {
         )
       case 'project-detail':
         return <ProjectDetail slug={routeState.slug} projects={portfolioData.projects} />
+      case 'portfolio':
+        return <PortfolioPage atlas={portfolioData.portfolioAtlas} />
       case 'publications':
         return (
           <Publications

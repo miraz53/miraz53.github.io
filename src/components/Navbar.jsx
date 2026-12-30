@@ -6,6 +6,7 @@ import { useScrolled } from '../utils/hooks'
 export const NAV_LINKS = [
   { route: 'about', href: '#/about', label: 'About' },
   { route: 'projects', href: '#/projects', label: 'Research & Projects', matchRoutes: ['projects', 'project-detail', 'research'] },
+  { route: 'portfolio', href: '#/portfolio', label: 'Portfolio' },
   { route: 'publications', href: '#/publications', label: 'Publications' },
   { route: 'experience', href: '#/experience', label: 'Experience' },
   { route: 'skills', href: '#/skills', label: 'Skills', matchRoutes: ['skills', 'education', 'achievements'] },

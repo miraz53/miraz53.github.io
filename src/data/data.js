@@ -786,4 +786,318 @@ export const portfolioData = {
     // When empty, the contact form validates inputs and opens a pre-filled email draft or copies formatted text.
     formEndpoint: '',
   },
+
+  portfolioAtlas: {
+    pdfUrl: 'assets/geospatial_portfolio.pdf',
+    categories: [
+      'All',
+      'Sylhet ECA',
+      'Master Plan & Urban',
+      'Climate & GIZ',
+      'UAV & Infrastructure',
+      'M.Sc. Thesis & ML',
+      'Hydrology & Esri',
+    ],
+    works: [
+      {
+        id: 'sylhet-eca-mouza',
+        title: 'Sylhet 8-Site ECA — BS Mouza & 100m Statutory Buffers',
+        category: 'Sylhet ECA',
+        crs: 'EPSG:32646',
+        gradient: 'emerald',
+        subtitle: 'Cadastral Plot Superimposition & DoE Buffer Zoning',
+        summary:
+          'Plot-level Bangladesh Survey (BS) Mouza overlays with mandatory 100 m statutory buffers across Lala Khal (289 plots / 317.66 acres) and Sada Pathor–Bholaganj ECAs.',
+        tools: ['QGIS', 'ArcGIS Pro', 'GNSS Boundary', 'Python'],
+        images: [
+          {
+            plate: 'Plate 001',
+            caption: 'Lala Khal ECA — BS Mouza & 100m Statutory Buffer Map (9 Mouzas, 289 Plots)',
+            src: 'assets/portfolio/map_001_sylhet_mouza.jpg',
+          },
+          {
+            plate: 'Plate 008',
+            caption: 'Sada Pathor–Bholaganj ECA — Kalairag BS Mouza Cadastral Sheet',
+            src: 'assets/portfolio/map_008_sylhet_mouza.jpg',
+          },
+        ],
+      },
+      {
+        id: 'sylhet-eca-temporal-lulc',
+        title: 'Sylhet ECA — Multi-Year Satellite Change & LULC',
+        category: 'Sylhet ECA',
+        crs: 'EPSG:32646',
+        gradient: 'teal',
+        subtitle: '2002–2025 Riverbed Dynamics & Land-Cover Digitization',
+        summary:
+          'Multi-epoch satellite tracking of Sari River channel migration, sediment bar shifts, and 6-class digitized baseline LULC across Sylhet Ecologically Critical Areas.',
+        tools: ['Google Earth Historical', 'ArcGIS Pro', 'QGIS', 'LULC'],
+        images: [
+          {
+            plate: 'Plate 009',
+            caption: 'Lala Khal — Multi-Year Temporal Satellite Change (2002–2025)',
+            src: 'assets/portfolio/map_009_sylhet_temporal.jpg',
+          },
+          {
+            plate: 'Plate 017',
+            caption: 'Lala Khal ECA — Digitized Land Use / Land Cover Classification',
+            src: 'assets/portfolio/map_017_sylhet_lulc.jpg',
+          },
+        ],
+      },
+      {
+        id: 'sylhet-eca-survey',
+        title: 'Sylhet ECA — Field Sampling & Boundary Realignment',
+        category: 'Sylhet ECA',
+        crs: 'EPSG:32646',
+        gradient: 'cyan',
+        subtitle: 'Crushing, Soil/Water, FGD & Gazette Demarcation',
+        summary:
+          'Georeferenced stone-crushing, soil/water sampling, and community FGD points paired with tentative vs. final statutory ECA boundary realignment verification.',
+        tools: ['GNSS Survey', 'ArcGIS Pro', 'Boundary Audit'],
+        images: [
+          {
+            plate: 'Plate 051',
+            caption: 'Sada Pathor–Bholaganj — Crushing, Soil/Water & FGD Survey Map',
+            src: 'assets/portfolio/map_051_sylhet_survey.jpg',
+          },
+          {
+            plate: 'Plate 055',
+            caption: 'Shah Arefin Tila — Tentative vs. Final Statutory ECA Demarcation',
+            src: 'assets/portfolio/map_055_sylhet_survey.jpg',
+          },
+        ],
+      },
+      {
+        id: 'ispahani-master-plan',
+        title: 'Ispahani Abashon — Integrated Master Plan & Flood GIS',
+        category: 'Master Plan & Urban',
+        crs: 'EPSG:32646',
+        gradient: 'ocean',
+        subtitle: '46.5-Acre Land-Use Allocation & 100-Yr Flood Modeling',
+        summary:
+          'Master plan zoning across 295 plots integrated with F0–F4 flood hazard classes (+5.85 m PWD 100-yr HFL), UAV orthomosaics, and Shitalakshya River hydrology.',
+        tools: ['ArcGIS Pro', 'UAV Orthomosaic', 'CAD Integration', 'Flood HFL'],
+        images: [
+          {
+            plate: 'Plate 038',
+            caption: 'Proposed Land Use & Land Cover Master Plan Budget (295 Plots, 46.53 Acres)',
+            src: 'assets/portfolio/map_038_ispahani.jpg',
+          },
+          {
+            plate: 'Plate 041',
+            caption: 'Flood Hazard & Inundation Map (F0–F4 Classes & 100-Yr HFL)',
+            src: 'assets/portfolio/map_041_ispahani.jpg',
+          },
+        ],
+      },
+      {
+        id: 'chapai-utfvi-greenblue',
+        title: 'Chapainawabganj — Urban Heat (UTFVI) & Green-Blue GIS',
+        category: 'Master Plan & Urban',
+        crs: 'EPSG:32645',
+        gradient: 'indigo',
+        subtitle: '30m Landsat Thermal Variance & Ward Green-Blue Audit',
+        summary:
+          'Landsat C02 T1 L2 Urban Thermal Field Variance Index (UTFVI) and 10m Sentinel-2 indices paired with ward-level rooftop garden, green, and blue space inventories.',
+        tools: ['Google Earth Engine', 'Landsat 8/9', 'Sentinel-2', 'ArcGIS Pro'],
+        images: [
+          {
+            plate: 'Plate 057',
+            caption: 'Chapainawabganj — 30m UTFVI Urban Thermal Variance Map',
+            src: 'assets/portfolio/map_057_chapai.jpg',
+          },
+          {
+            plate: 'Plate 063',
+            caption: 'Chapainawabganj — Composite Green-Blue & Rooftop Garden Map',
+            src: 'assets/portfolio/map_063_chapai.jpg',
+          },
+        ],
+      },
+      {
+        id: 'giz-climate-health',
+        title: 'GIZ INCLUDE — Climate-Smart Agriculture & Dengue Risk',
+        category: 'Climate & GIZ',
+        crs: 'EPSG:3857',
+        gradient: 'emerald',
+        subtitle: 'Charghat & Sirajganj Municipal Risk & Advisory GIS',
+        summary:
+          'Thematic planning cartography for GIZ INCLUDE mapping 1,252 ha climate-smart agricultural zoning, AWS sensor nodes, and 18 urban dengue/chikungunya hotspots.',
+        tools: ['ArcGIS Pro', 'Spatial Hotspots', 'Climate Advisory GIS'],
+        images: [
+          {
+            plate: 'Plate 078',
+            caption: 'WP2: Charghat Climate-Smart Agriculture Advisory (1,252 ha & AWS Sensors)',
+            src: 'assets/portfolio/map_078_giz.jpg',
+          },
+          {
+            plate: 'Plate 079',
+            caption: 'WP3: Charghat Dengue & Chikungunya Risk Hotspots (18 Clusters)',
+            src: 'assets/portfolio/map_079_giz.jpg',
+          },
+        ],
+      },
+      {
+        id: 'ccc-uav-rtk',
+        title: 'Chattogram City Corporation — 21-Canal UAV & RTK Grid',
+        category: 'UAV & Infrastructure',
+        crs: 'EPSG:4326',
+        gradient: 'blue',
+        subtitle: '131 Drone Flight Grids & 299 GNSS/RTK Control Stations',
+        summary:
+          'UAV photogrammetry planning across 21 urban drainage canals in Chattogram featuring 131 ~1 km² flight grids, airspace buffers, and 299 GNSS/RTK ground control stations.',
+        tools: ['UAV Flight Planning', 'GNSS / RTK', 'ArcGIS Pro'],
+        images: [
+          {
+            plate: 'Plate 082',
+            caption: 'CCC Drone Survey Flight Plan — 131 ~1 km² Grids & Airspace Buffers',
+            src: 'assets/portfolio/map_082_ccc.jpg',
+          },
+          {
+            plate: 'Plate 083',
+            caption: 'CCC Ground Control Point (GCP) Distribution — 299 GNSS/RTK Stations',
+            src: 'assets/portfolio/map_083_ccc.jpg',
+          },
+        ],
+      },
+      {
+        id: 'regional-rpda-catchment',
+        title: 'Regional Urban Extension & 40 km Service Catchment GIS',
+        category: 'UAV & Infrastructure',
+        crs: 'EPSG:32645 / 46',
+        gradient: 'violet',
+        subtitle: 'Rangpur Development Authority (119 Mouzas) & Sakhipur Catchment',
+        summary:
+          'Regional planning cartography covering RpDA’s 28,337.86-acre proposed extension across 4 upazilas alongside a 5,026.5 km² 40 km multi-district service catchment model.',
+        tools: ['ArcGIS Pro', 'Network & Buffer GIS', 'BBS Demographics'],
+        images: [
+          {
+            plate: 'Plate 084',
+            caption: 'RpDA Proposed Extension Area — 119 Mouzas (28,337.86 Acres, Rangpur)',
+            src: 'assets/portfolio/map_084_regional.jpg',
+          },
+          {
+            plate: 'Plate 091',
+            caption: 'Sakhipur 40 km Radius Service Catchment (5,026.5 km², 24 Upazilas)',
+            src: 'assets/portfolio/map_091_regional.jpg',
+          },
+        ],
+      },
+      {
+        id: 'msc-barind-cmip6-soil',
+        title: 'M.Sc. Thesis — Barind CMIP6 Climate & SoilGrids Modeling',
+        category: 'M.Sc. Thesis & ML',
+        crs: 'EPSG:32645',
+        gradient: 'indigo',
+        subtitle: 'Downscaled SSP2-4.5/5-8.5 Projections & 0–30 cm Soil Constraints',
+        summary:
+          'M.Sc. thesis spatial predictor suite coupling downscaled CMIP6 multi-GCM temperature/rainfall anomalies (2050s & 2080s) with SoilGrids v2.0 SOC and pH constraints.',
+        tools: ['CMIP6', 'WorldClim / CHELSA', 'SoilGrids v2.0', 'Python / R'],
+        images: [
+          {
+            plate: 'Plate 101',
+            caption: 'CMIP6 SSP2-4.5 (2050s) Downscaled Temperature & Rainfall Anomalies',
+            src: 'assets/portfolio/map_101_ju_thesis.jpg',
+          },
+          {
+            plate: 'Plate 105',
+            caption: 'SoilGrids v2.0 — 0–30 cm Soil Organic Carbon & Soil pH Predictors',
+            src: 'assets/portfolio/map_105_ju_thesis.jpg',
+          },
+        ],
+      },
+      {
+        id: 'bogura-rf-gee',
+        title: 'Bogura Upazila — Random Forest ML & Sentinel-2 Indices',
+        category: 'M.Sc. Thesis & ML',
+        crs: 'EPSG:32645',
+        gradient: 'teal',
+        subtitle: 'Cloud-Scale Supervised ML Classification & Urban NDBI',
+        summary:
+          'End-to-end Google Earth Engine supervised Random Forest LULC classification paired with 10m Sentinel-2 spectral indices (NDVI, NDBI, BSI, MNDWI) across Bogura.',
+        tools: ['Google Earth Engine', 'Random Forest ML', 'Sentinel-2 SR', 'ArcGIS Pro'],
+        images: [
+          {
+            plate: 'Plate 114',
+            caption: 'Bogura Upazila — GEE Supervised Random Forest LULC Classification',
+            src: 'assets/portfolio/map_114_ju_rs.jpg',
+          },
+          {
+            plate: 'Plate 117',
+            caption: 'Bogura Sadar — Sentinel-2 NDBI Built-Up & Urban Density',
+            src: 'assets/portfolio/map_117_ju_rs.jpg',
+          },
+        ],
+      },
+      {
+        id: 'barind-sde-bfast',
+        title: 'Barind Centrography (SDE) & Rajshahi BFAST Change',
+        category: 'M.Sc. Thesis & ML',
+        crs: 'EPSG:32645',
+        gradient: 'cyan',
+        subtitle: 'Standard Deviational Ellipses & Time-Series Breakpoints',
+        summary:
+          'Spatial statistical centrography (weighted mean centers and 1-SD/2-SD ellipses) across Barind AEZ 25–27 alongside BFAST time-series structural breakpoint detection.',
+        tools: ['PyQGIS / R', 'BFAST', 'Centrography SDE', 'Sentinel-2'],
+        images: [
+          {
+            plate: 'Plate 123',
+            caption: 'Barind 5-Class LULC & 1-SD / 2-SD Standard Deviational Ellipses',
+            src: 'assets/portfolio/map_123_ju_rs.jpg',
+          },
+          {
+            plate: 'Plate 127',
+            caption: 'Rajshahi — BFAST Year-Wise Structural Breakpoints (2006–2015)',
+            src: 'assets/portfolio/map_127_ju_rs.jpg',
+          },
+        ],
+      },
+      {
+        id: 'hydrology-water-quality',
+        title: 'Atrai–Punarbhaba Runoff & Hatirjheel Water Quality',
+        category: 'Hydrology & Esri',
+        crs: 'EPSG:32645 / 46',
+        gradient: 'ocean',
+        subtitle: 'DEM Catchment Modeling & In-Situ Urban Lake Geochemistry',
+        summary:
+          'Hydrological flow-accumulation and basin delineation across the Barind Tract paired with georeferenced Hatirjheel Lake multiparameter probe sampling (pH, TDS, EC, Temp).',
+        tools: ['ArcGIS Spatial Analyst', 'SRTM 30m DEM', 'Field Probe Assay'],
+        images: [
+          {
+            plate: 'Plate 129',
+            caption: 'Atrai–Punarbhaba Basin — DEM Surface Runoff & Catchment Delineation',
+            src: 'assets/portfolio/map_129_ju_hydro_esri.jpg',
+          },
+          {
+            plate: 'Plate 136',
+            caption: 'Hatirjheel Lake — In-Situ Water Quality Field Mapping (pH, TDS, EC)',
+            src: 'assets/portfolio/map_136_ju_hydro_esri.jpg',
+          },
+        ],
+      },
+      {
+        id: 'esri-climate-heat-solar',
+        title: 'Esri Climate Action — Athens Heat Risk & Rooftop Solar',
+        category: 'Hydrology & Esri',
+        crs: 'ArcGIS Pro',
+        gradient: 'blue',
+        subtitle: 'Weighted Urban Heat Vulnerability & 2.5D DSM Solar Radiation',
+        summary:
+          'Esri Climate Action spatial models mapping postcode-level Athens Urban Heat Risk Index alongside building-footprint rooftop solar irradiance potential (kWh/m²) from DSMs.',
+        tools: ['ArcGIS Pro 3.6', 'Arcade', 'Area Solar Radiation', 'Landsat 8'],
+        images: [
+          {
+            plate: 'Plate 138',
+            caption: 'Athens Urban Heat Risk Index — Postcode Vulnerability Overlay',
+            src: 'assets/portfolio/map_138_ju_hydro_esri.jpg',
+          },
+          {
+            plate: 'Plate 139',
+            caption: 'Annual Rooftop Solar Resource Potential (ArcGIS Pro 2.5D DSM)',
+            src: 'assets/portfolio/map_139_ju_hydro_esri.jpg',
+          },
+        ],
+      },
+    ],
+  },
 }

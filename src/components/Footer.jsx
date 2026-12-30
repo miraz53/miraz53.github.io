@@ -14,6 +14,7 @@ export default function Footer({ name }) {
 
         <div className="footer-links">
           <a href="#/" className="inline-link">Home</a>
+          <a href="#/portfolio" className="inline-link">Portfolio</a>
           <a href="#/research" className="inline-link">Research</a>
           <a href="#/education" className="inline-link">Education</a>
           <a href="#/achievements" className="inline-link">Achievements</a>

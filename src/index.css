@@ -8,7 +8,7 @@
   --bg-elevated: #ffffff;
   --bg-subtle: #f1f5f9;
   --bg-glass: rgba(255, 255, 255, 0.78);
-  --bg-nav-scrolled: rgba(248, 250, 252, 0.88);
+  --bg-nav-scrolled: rgba(248, 250, 252, 0.95);
 
   --text-primary: #0f172a;
   --text-secondary: #334155;
@@ -71,7 +71,7 @@
   --bg-elevated: #0d1526;
   --bg-subtle: #111c33;
   --bg-glass: rgba(13, 21, 38, 0.78);
-  --bg-nav-scrolled: rgba(7, 11, 20, 0.88);
+  --bg-nav-scrolled: rgba(7, 11, 20, 0.95);
 
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
@@ -329,7 +329,7 @@ button {
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 1.25rem;
+  gap: 1.05rem;
 }
 
 .nav-link {
@@ -1681,7 +1681,7 @@ button {
   border-radius: var(--radius-md);
   max-width: 960px;
   width: 100%;
-  max-height: 92vh;
+  max-height: 90vh;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -1695,6 +1695,7 @@ button {
   gap: 1rem;
   padding: 0.9rem 1.25rem;
   border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
 }
 
 .modal-title {
@@ -1705,7 +1706,9 @@ button {
 
 .modal-img {
   width: 100%;
-  max-height: calc(92vh - 110px);
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: calc(90vh - 150px);
   object-fit: contain;
   background: var(--bg-subtle);
 }
@@ -1717,11 +1720,132 @@ button {
   gap: 1rem;
   padding: 0.75rem 1.25rem;
   border-top: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Cartographic Portfolio Gallery (#/portfolio)
+   ========================================================================== */
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.portfolio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.15rem;
+}
+
+.portfolio-plate-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0.35rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  overflow: hidden;
+  cursor: zoom-in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portfolio-plate-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.32s ease;
+}
+
+.portfolio-plate-frame:hover .portfolio-plate-img {
+  transform: scale(1.03);
+}
+
+.plate-badge-overlay {
+  position: absolute;
+  left: 0.5rem;
+  top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-xs);
+  background: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+}
+
+.portfolio-dual-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.portfolio-thumb-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.45rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+  text-align: left;
+  min-width: 0;
+}
+
+.portfolio-thumb-switch:hover {
+  border-color: var(--accent-primary);
+}
+
+.portfolio-thumb-switch.active {
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
+}
+
+.portfolio-mini-thumb {
+  width: 38px;
+  height: 26px;
+  object-fit: cover;
+  border-radius: 3px;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.portfolio-mini-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
+
+@media (max-width: 1080px) {
+  .nav-desktop,
+  .nav-cv-btn {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 @media (max-width: 980px) {
   .hero-grid,
@@ -1740,20 +1864,12 @@ button {
   .directory-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .nav-desktop,
-  .nav-cv-btn {
-    display: none;
-  }
-
-  .mobile-menu-btn {
-    display: inline-flex;
-  }
 }
 
 @media (max-width: 720px) {
   .interests-grid,
   .projects-grid,
+  .portfolio-grid,
   .skills-grid,
   .achievements-grid,
   .course-grid,

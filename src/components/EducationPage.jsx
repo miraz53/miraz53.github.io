@@ -2,6 +2,20 @@ import { useState } from 'react'
 import { ArrowRight, BookOpen, ChevronDown, ChevronUp, GraduationCap, MapPin } from 'lucide-react'
 import AppLink from './AppLink'
 
+function CompactCourseRows({ courses }) {
+  return (
+    <div className="coursework-compact-list">
+      {courses.map((course) => (
+        <div key={course.code} className="course-row-compact">
+          <span className="course-code-inline">{course.code}</span>
+          <span className="course-title-inline">{course.title}</span>
+          <span className="course-cr-inline">{course.credits}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export default function EducationPage({ education }) {
   const [expandedByEdu, setExpandedByEdu] = useState({ 'ju-msc': true, 'ku-bsc': true })
   const [filterByEdu, setFilterByEdu] = useState({})
@@ -71,9 +85,10 @@ export default function EducationPage({ education }) {
                   ? courses.filter((c) => c.status === activeFilter)
                   : courses.filter((c) => c.year === activeFilter)
 
-            const hasGroupedTerms = courses.some((c) => Boolean(c.year && c.term))
+            const hasGroupedYears = courses.some((c) => Boolean(c.year && c.term))
+            const hasTermOnlyGroups = !hasGroupedYears && courses.some((c) => Boolean(c.term))
 
-            const groupedYears = hasGroupedTerms
+            const groupedYears = hasGroupedYears
               ? ['1st Year', '2nd Year', '3rd Year', '4th Year']
                   .filter((yr) => activeFilter === 'All' || activeFilter === yr)
                   .map((yr) => {
@@ -102,6 +117,31 @@ export default function EducationPage({ education }) {
                     }
                   })
                   .filter((g) => g.count > 0)
+              : []
+
+            const groupedTermsOnly = hasTermOnlyGroups
+              ? Array.from(new Set(filteredCourses.map((c) => c.term))).map((tm) => {
+                  const tmCourses = filteredCourses.filter((c) => c.term === tm)
+                  const totalCredits = tmCourses.reduce(
+                    (sum, c) => sum + (parseFloat(c.credits) || 0),
+                    0
+                  )
+                  const allCompleted = tmCourses.every((c) => c.status === 'Completed')
+                  const allInProgress = tmCourses.every((c) => c.status === 'In Progress')
+                  const termStatus = allCompleted
+                    ? 'Completed'
+                    : allInProgress
+                      ? 'In Progress'
+                      : 'Mixed'
+
+                  return {
+                    term: tm,
+                    courses: tmCourses,
+                    count: tmCourses.length,
+                    totalCredits,
+                    termStatus,
+                  }
+                })
               : []
 
             return (
@@ -185,7 +225,7 @@ export default function EducationPage({ education }) {
                       )}
                     </div>
 
-                    {isExpanded && hasGroupedTerms ? (
+                    {isExpanded && hasGroupedYears ? (
                       <div
                         className={`coursework-years-grid ${
                           groupedYears.length === 1 ? 'coursework-years-grid--single' : ''
@@ -226,18 +266,43 @@ export default function EducationPage({ education }) {
                                     <span>{tmGroup.term}</span>
                                     <span>{tmGroup.credits.toFixed(1)} Cr</span>
                                   </div>
-                                  <div className="coursework-compact-list">
-                                    {tmGroup.courses.map((course) => (
-                                      <div key={course.code} className="course-row-compact">
-                                        <span className="course-code-inline">{course.code}</span>
-                                        <span className="course-title-inline">{course.title}</span>
-                                        <span className="course-cr-inline">{course.credits}</span>
-                                      </div>
-                                    ))}
-                                  </div>
+                                  <CompactCourseRows courses={tmGroup.courses} />
                                 </div>
                               ))}
                             </div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : isExpanded && hasTermOnlyGroups ? (
+                      <div
+                        className={`coursework-terms-grid ${
+                          groupedTermsOnly.length <= 2
+                            ? `coursework-terms-grid--cols-${groupedTermsOnly.length}`
+                            : ''
+                        }`}
+                      >
+                        {groupedTermsOnly.map((tmGroup) => (
+                          <div key={tmGroup.term} className="coursework-year-box">
+                            <div className="coursework-year-header">
+                              <span className="coursework-year-title">{tmGroup.term}</span>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                                <span className="mono-date">
+                                  {tmGroup.count} · {tmGroup.totalCredits.toFixed(1)} Cr
+                                </span>
+                                <span
+                                  className={`mono-badge ${
+                                    tmGroup.termStatus === 'Completed'
+                                      ? 'status-badge-active'
+                                      : 'status-badge-neutral'
+                                  }`}
+                                  style={{ fontSize: '0.62rem', padding: '0.12rem 0.45rem' }}
+                                >
+                                  {tmGroup.termStatus}
+                                </span>
+                              </div>
+                            </div>
+
+                            <CompactCourseRows courses={tmGroup.courses} />
                           </div>
                         ))}
                       </div>

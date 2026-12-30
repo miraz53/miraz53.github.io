@@ -554,19 +554,24 @@ export const portfolioData = {
       ],
       courseworkTitle: 'M.Sc. Coursework Curriculum (13 Courses · 42 Credits)',
       coursework: [
-        { code: 'MSGED 504', title: 'Fundamentals of Geographic Information System (GIS)', credits: '3.0 Cr', status: 'Completed' },
-        { code: 'MSGED 505', title: 'Fundamentals of Remote Sensing (RS)', credits: '3.0 Cr', status: 'Completed' },
-        { code: 'MSGED 510', title: 'Research Techniques', credits: '3.0 Cr', status: 'Completed' },
-        { code: 'MSGED 511', title: 'Water Resources Planning and Management', credits: '3.0 Cr', status: 'Completed' },
-        { code: 'MSGED 519', title: 'GIS in Flood Plain and Watershed Management', credits: '3.0 Cr', status: 'Completed' },
-        { code: 'MSGED 506', title: 'Fundamentals of Photogrammetry', credits: '3.0 Cr', status: 'Completed' },
-        { code: 'MSGED 512', title: 'GIS in Disaster Risk Analysis and Management', credits: '3.0 Cr', status: 'Completed' },
-        { code: 'MSGED 528', title: 'GIS and RS for Rural Development Planning', credits: '3.0 Cr', status: 'Completed' },
-        { code: 'MSGED 532', title: 'Advanced Methods in Remote Sensing', credits: '3.0 Cr', status: 'Completed' },
-        { code: 'MSGED 535', title: 'Acquisition and Processing of RS Data', credits: '3.0 Cr', status: 'Completed' },
-        { code: 'MSGED 502', title: 'Principles of Environment', credits: '3.0 Cr', status: 'In Progress' },
-        { code: 'MSGED 531', title: 'Advanced Methods in GIS', credits: '3.0 Cr', status: 'In Progress' },
-        { code: 'MSGED 500', title: 'Research Project / Dissertation', credits: '6.0 Cr', status: 'In Progress' },
+        // 1st Term
+        { code: 'MSGED 504', title: 'Fundamentals of Geographic Information System (GIS)', credits: '3.0 Cr', term: '1st Term', status: 'Completed' },
+        { code: 'MSGED 505', title: 'Fundamentals of Remote Sensing (RS)', credits: '3.0 Cr', term: '1st Term', status: 'Completed' },
+        { code: 'MSGED 510', title: 'Research Techniques', credits: '3.0 Cr', term: '1st Term', status: 'Completed' },
+        { code: 'MSGED 511', title: 'Water Resources Planning and Management', credits: '3.0 Cr', term: '1st Term', status: 'Completed' },
+        { code: 'MSGED 519', title: 'GIS in Flood Plain and Watershed Management', credits: '3.0 Cr', term: '1st Term', status: 'Completed' },
+
+        // 2nd Term
+        { code: 'MSGED 506', title: 'Fundamentals of Photogrammetry', credits: '3.0 Cr', term: '2nd Term', status: 'Completed' },
+        { code: 'MSGED 512', title: 'GIS in Disaster Risk Analysis and Management', credits: '3.0 Cr', term: '2nd Term', status: 'Completed' },
+        { code: 'MSGED 528', title: 'GIS and RS for Rural Development Planning', credits: '3.0 Cr', term: '2nd Term', status: 'Completed' },
+        { code: 'MSGED 532', title: 'Advanced Methods in Remote Sensing', credits: '3.0 Cr', term: '2nd Term', status: 'Completed' },
+        { code: 'MSGED 535', title: 'Acquisition and Processing of RS Data', credits: '3.0 Cr', term: '2nd Term', status: 'Completed' },
+
+        // 3rd Term
+        { code: 'MSGED 502', title: 'Principles of Environment', credits: '3.0 Cr', term: '3rd Term', status: 'In Progress' },
+        { code: 'MSGED 531', title: 'Advanced Methods in GIS', credits: '3.0 Cr', term: '3rd Term', status: 'In Progress' },
+        { code: 'MSGED 500', title: 'Research Project / Dissertation', credits: '6.0 Cr', term: '3rd Term', status: 'In Progress' },
       ],
     },
     {

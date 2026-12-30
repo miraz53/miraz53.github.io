@@ -1529,6 +1529,129 @@ button {
   font-size: 0.83rem;
 }
 
+/* Compact Yearly & Term-wise Coursework Grid */
+.coursework-years-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.coursework-years-grid--single {
+  grid-template-columns: 1fr;
+}
+
+.coursework-year-box {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.coursework-year-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding-bottom: 0.42rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.coursework-year-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.coursework-year-session {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.coursework-terms-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.coursework-terms-wrap--split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.coursework-term-block {
+  min-width: 0;
+}
+
+.coursework-term-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-primary);
+  padding: 0.18rem 0.4rem;
+  background: var(--accent-soft);
+  border-radius: 4px;
+  margin-bottom: 0.25rem;
+}
+
+.coursework-compact-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.course-row-compact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.2rem 0.15rem;
+  border-bottom: 1px dashed var(--border-subtle);
+  font-size: 0.77rem;
+  line-height: 1.32;
+}
+
+.course-row-compact:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.course-code-inline {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  min-width: 68px;
+  flex-shrink: 0;
+}
+
+.course-title-inline {
+  color: var(--text-primary);
+  font-weight: 500;
+  flex: 1;
+  min-width: 0;
+}
+
+.course-cr-inline {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
 .achievements-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1964,6 +2087,8 @@ button {
   .skills-grid,
   .achievements-grid,
   .course-grid,
+  .coursework-years-grid,
+  .coursework-terms-wrap--split,
   .directory-grid {
     grid-template-columns: 1fr;
   }
@@ -2008,5 +2133,9 @@ button {
 
   .timeline-track::before {
     left: 7px;
+  }
+
+  .course-code-inline {
+    min-width: 62px;
   }
 }

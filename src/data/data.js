@@ -585,6 +585,12 @@ export const portfolioData = {
         'Core specialization in Ecosystem Management, Sustainable Land Use, and Environmental Hydrology.',
       ],
       courseworkTitle: 'B.Sc. (Hons.) Completed Coursework Curriculum (68 Courses · 162.0 Credits)',
+      courseworkSessions: {
+        '1st Year': '2019–2020',
+        '2nd Year': '2020–2021',
+        '3rd Year': '2021–2022',
+        '4th Year': '2022–2023',
+      },
       coursework: [
         // 1st Year (Session: 2019-2020) — Term 1 & Term 2
         { code: 'CHEM 1151', title: 'Chemistry', credits: '3.0 Cr', year: '1st Year', term: 'Term 1', status: 'Completed' },

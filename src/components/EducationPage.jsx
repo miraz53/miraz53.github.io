@@ -71,6 +71,39 @@ export default function EducationPage({ education }) {
                   ? courses.filter((c) => c.status === activeFilter)
                   : courses.filter((c) => c.year === activeFilter)
 
+            const hasGroupedTerms = courses.some((c) => Boolean(c.year && c.term))
+
+            const groupedYears = hasGroupedTerms
+              ? ['1st Year', '2nd Year', '3rd Year', '4th Year']
+                  .filter((yr) => activeFilter === 'All' || activeFilter === yr)
+                  .map((yr) => {
+                    const yrCourses = filteredCourses.filter((c) => c.year === yr)
+                    const totalCredits = yrCourses.reduce(
+                      (sum, c) => sum + (parseFloat(c.credits) || 0),
+                      0
+                    )
+                    const terms = ['Term 1', 'Term 2']
+                      .map((tm) => {
+                        const tmCourses = yrCourses.filter((c) => c.term === tm)
+                        const tmCredits = tmCourses.reduce(
+                          (sum, c) => sum + (parseFloat(c.credits) || 0),
+                          0
+                        )
+                        return { term: tm, courses: tmCourses, credits: tmCredits }
+                      })
+                      .filter((t) => t.courses.length > 0)
+
+                    return {
+                      year: yr,
+                      session: edu.courseworkSessions?.[yr] || '',
+                      totalCredits,
+                      count: yrCourses.length,
+                      terms,
+                    }
+                  })
+                  .filter((g) => g.count > 0)
+              : []
+
             return (
               <article
                 key={edu.id}
@@ -152,14 +185,69 @@ export default function EducationPage({ education }) {
                       )}
                     </div>
 
-                    {isExpanded && (
+                    {isExpanded && hasGroupedTerms ? (
+                      <div
+                        className={`coursework-years-grid ${
+                          groupedYears.length === 1 ? 'coursework-years-grid--single' : ''
+                        }`}
+                      >
+                        {groupedYears.map((yrGroup) => (
+                          <div key={yrGroup.year} className="coursework-year-box">
+                            <div className="coursework-year-header">
+                              <div>
+                                <span className="coursework-year-title">{yrGroup.year}</span>
+                                {yrGroup.session && (
+                                  <span className="coursework-year-session">
+                                    {' '}· {yrGroup.session}
+                                  </span>
+                                )}
+                              </div>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                                <span className="mono-date">
+                                  {yrGroup.count} courses · {yrGroup.totalCredits.toFixed(1)} Cr
+                                </span>
+                                <span
+                                  className="mono-badge status-badge-active"
+                                  style={{ fontSize: '0.62rem', padding: '0.12rem 0.45rem' }}
+                                >
+                                  Completed
+                                </span>
+                              </div>
+                            </div>
+
+                            <div
+                              className={`coursework-terms-wrap ${
+                                groupedYears.length === 1 ? 'coursework-terms-wrap--split' : ''
+                              }`}
+                            >
+                              {yrGroup.terms.map((tmGroup) => (
+                                <div key={tmGroup.term} className="coursework-term-block">
+                                  <div className="coursework-term-header">
+                                    <span>{tmGroup.term}</span>
+                                    <span>{tmGroup.credits.toFixed(1)} Cr</span>
+                                  </div>
+                                  <div className="coursework-compact-list">
+                                    {tmGroup.courses.map((course) => (
+                                      <div key={course.code} className="course-row-compact">
+                                        <span className="course-code-inline">{course.code}</span>
+                                        <span className="course-title-inline">{course.title}</span>
+                                        <span className="course-cr-inline">{course.credits}</span>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : isExpanded && (
                       <div className="course-grid">
                         {filteredCourses.map((course) => (
                           <div key={course.code} className="course-pill">
                             <div style={{ minWidth: 0 }}>
                               <div className="mono-label" style={{ color: 'var(--accent-primary)' }}>
                                 {course.code} · {course.credits}
-                                {course.year ? ` · ${course.year}${course.term ? ` (${course.term})` : ''}` : ''}
                               </div>
                               <div style={{ fontWeight: 600, marginTop: '0.15rem' }}>
                                 {course.title}

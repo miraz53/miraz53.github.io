@@ -123,15 +123,15 @@ export default function EducationPage({ education }) {
                       <button
                         type="button"
                         className="inline-link"
-                        style={{ border: 'none', background: 'none', padding: 0, cursor: 'pointer' }}
+                        style={{ border: 'none', background: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', alignItems: 'center' }}
                         onClick={() => toggleCoursework(edu.id)}
                         aria-expanded={isExpanded}
                       >
-                        <BookOpen size={15} />
+                        <BookOpen size={15} style={{ flexShrink: 0 }} />
                         <span>
                           {edu.courseworkTitle || `Coursework Curriculum (${courses.length} Courses)`}
                         </span>
-                        {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                        {isExpanded ? <ChevronUp size={15} style={{ flexShrink: 0 }} /> : <ChevronDown size={15} style={{ flexShrink: 0 }} />}
                       </button>
 
                       {isExpanded && filterOptions.length > 0 && (

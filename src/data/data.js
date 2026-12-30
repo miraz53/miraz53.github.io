@@ -562,9 +562,9 @@ export const portfolioData = {
         { code: 'MSGED 528', title: 'GIS and RS for Rural Development Planning', credits: '3.0 Cr', status: 'Completed' },
         { code: 'MSGED 532', title: 'Advanced Methods in Remote Sensing', credits: '3.0 Cr', status: 'Completed' },
         { code: 'MSGED 535', title: 'Acquisition and Processing of RS Data', credits: '3.0 Cr', status: 'Completed' },
-        { code: 'MSGED 500', title: 'Research Project / Dissertation', credits: '6.0 Cr', status: 'Planned' },
-        { code: 'MSGED 536', title: 'Geostatistics and Spatial Analysis', credits: '3.0 Cr', status: 'Planned' },
-        { code: 'MSGED 540', title: 'Programming and Web GIS', credits: '3.0 Cr', status: 'Planned' },
+        { code: 'MSGED 502', title: 'Principles of Environment', credits: '3.0 Cr', status: 'In Progress' },
+        { code: 'MSGED 531', title: 'Advanced Methods in GIS', credits: '3.0 Cr', status: 'In Progress' },
+        { code: 'MSGED 500', title: 'Research Project / Dissertation', credits: '6.0 Cr', status: 'In Progress' },
       ],
     },
     {

@@ -4,6 +4,7 @@ import {
   ChevronDown,
   ChevronUp,
   Download,
+  ExternalLink,
   GraduationCap,
   Mail,
   MapPin,
@@ -152,16 +153,30 @@ export default function AboutPage({ profile, interests, education, references })
                     <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                       {ref.affiliation}
                     </div>
-                    <a href={`mailto:${ref.email}`} className="inline-link" style={{ fontSize: '0.8rem', marginTop: '0.2rem' }}>
-                      <Mail size={12} />
-                      {ref.email}
-                    </a>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem 0.9rem', alignItems: 'center', marginTop: '0.25rem' }}>
+                      <a href={`mailto:${ref.email}`} className="inline-link" style={{ fontSize: '0.8rem' }}>
+                        <Mail size={12} />
+                        {ref.email}
+                      </a>
+                      {ref.profileUrl && (
+                        <a
+                          href={ref.profileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-link"
+                          style={{ fontSize: '0.8rem' }}
+                        >
+                          Faculty Profile (KU)
+                          <ExternalLink size={12} />
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               ))}
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.75rem', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                 <MapPin size={14} />
-                <span>{profile.location}</span>
+                <span>{references[0]?.location || 'Khulna, Bangladesh'}</span>
               </div>
             </div>
           </div>

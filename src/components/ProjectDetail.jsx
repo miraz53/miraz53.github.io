@@ -178,7 +178,7 @@ export default function ProjectDetail({ slug, projects }) {
                         className="inline-link"
                         style={{ fontSize: '0.82rem', marginTop: '0.25rem' }}
                       >
-                        Faculty Profile (JU)
+                        {project.supervisorLabel || 'Faculty Profile'}
                         <ExternalLink size={12} />
                       </a>
                     )}

@@ -422,41 +422,6 @@ export const portfolioData = {
       externalUrl: '',
     },
     {
-      id: 'sada-pathor-report-2026',
-      type: 'Research Report',
-      status: 'Completed',
-      year: 2026,
-      dateLabel: '2026',
-      title:
-        'Geospatial Assessment & Multi-Temporal LULC Mapping of Ecologically Critical Areas (ECA) in Sylhet, Bangladesh',
-      authors: 'Hossain, M. M., & GPAD Geospatial Team',
-      venue: 'Technical GIS Report, Geo-Planning for Advanced Development (GPAD) Ltd',
-      abstract:
-        'Technical geospatial documentation assessing multi-decadal (2000–2023) vegetation, waterbody, riverine stone-bed, and settlement dynamics across Sylhet ECA zones including Sadapathor Bholaganj, Bichanakandi, and Lalakhal.',
-      keywords: ['Ecologically Critical Area', 'LULC Change', 'Mouza Cartography', 'Sylhet'],
-      apaCitation:
-        'Hossain, M. M. (2026). Geospatial assessment & multi-temporal LULC mapping of Ecologically Critical Areas (ECA) in Sylhet, Bangladesh [Technical GIS report]. Geo-Planning for Advanced Development (GPAD) Ltd.',
-      pdfUrl: 'assets/sada_pathor_report.pdf',
-      externalUrl: '',
-    },
-    {
-      id: 'bogura-survey-report-2026',
-      type: 'Research Report',
-      status: 'Completed',
-      year: 2026,
-      dateLabel: '2026',
-      title: 'Bogura District Engineering & Geological Survey Spatial Assessment',
-      authors: 'Hossain, M. M., & GPAD Survey Team',
-      venue: 'Technical Survey Report, Geo-Planning for Advanced Development (GPAD) Ltd',
-      abstract:
-        'District-scale engineering geology and soil profile synthesis integrating primary field measurements, soil texture classification, and drainage evaluation across Bogura District.',
-      keywords: ['Geotechnical Survey', 'Soil Profile', 'Bogura', 'Drainage Analysis'],
-      apaCitation:
-        'Hossain, M. M. (2026). Bogura District engineering & geological survey spatial assessment [Technical report]. Geo-Planning for Advanced Development (GPAD) Ltd.',
-      pdfUrl: 'assets/bogura_geology_survey.pdf',
-      externalUrl: '',
-    },
-    {
       id: 'bsc-thesis-2025',
       type: 'Undergraduate Thesis',
       status: 'Completed',

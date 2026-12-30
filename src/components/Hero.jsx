@@ -49,7 +49,7 @@ const DIRECTORY_CARDS = [
     href: '#/publications',
     code: '04',
     title: 'Publications & Peer Review',
-    desc: 'M.Sc. & B.Sc. theses, technical GIS reports, APA citation copy, and Springer Nature peer review.',
+    desc: 'M.Sc. & B.Sc. theses, expandable abstracts, APA citation copy, and Springer Nature peer review.',
     gradient: 'grad-ocean',
     Icon: BookOpen,
   },

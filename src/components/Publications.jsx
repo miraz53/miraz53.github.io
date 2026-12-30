@@ -77,10 +77,10 @@ export default function Publications({ publications, peerReview, orcidUrl }) {
 
         <div className="section-header">
           <span className="section-index">04 // SCHOLARLY OUTPUT &amp; PEER REVIEW</span>
-          <h1 className="page-title">Publications, Theses &amp; Technical Reports</h1>
+          <h1 className="page-title">Publications, Theses &amp; Peer Review</h1>
           <p className="section-subtitle">
-            Verified theses, applied geospatial reports, and journal peer-review contributions with
-            expandable abstracts and one-click APA citations.
+            Verified academic theses and journal peer-review contributions with expandable
+            abstracts and one-click APA citations.
           </p>
         </div>
 

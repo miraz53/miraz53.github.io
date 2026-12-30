@@ -44,7 +44,7 @@ const ROUTE_META = {
   publications: {
     title: 'Publications & Peer Review | MD. Miraz Hossain',
     description:
-      'M.Sc. and B.Sc. theses, technical GIS reports, APA citations, and Springer Nature peer-review service.',
+      'M.Sc. and B.Sc. theses, APA citations, and Springer Nature peer-review service.',
   },
   experience: {
     title: 'Professional Experience | MD. Miraz Hossain',

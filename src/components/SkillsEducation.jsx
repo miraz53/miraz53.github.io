@@ -10,6 +10,7 @@ import {
   Satellite,
   ThermometerSun,
 } from 'lucide-react'
+import AppLink from './AppLink'
 
 function SkillCategoryIcon({ icon }) {
   if (icon === 'map') return <Map size={20} strokeWidth={1.85} />
@@ -33,7 +34,7 @@ export default function SkillsEducation({ education, skills, achievements }) {
     <section className="section page-section">
       <div className="container">
         <div className="page-breadcrumb">
-          <a href="#/" className="inline-link">Home</a>
+          <AppLink to="/" className="inline-link">Home</AppLink>
           <span aria-hidden="true">/</span>
           <span>Skills</span>
         </div>
@@ -48,14 +49,14 @@ export default function SkillsEducation({ education, skills, achievements }) {
             </p>
           </div>
           <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap' }}>
-            <a href="#/education" className="btn btn-secondary btn-sm">
+            <AppLink to="/education" className="btn btn-secondary btn-sm">
               <GraduationCap size={15} />
               Full Education
-            </a>
-            <a href="#/achievements" className="btn btn-secondary btn-sm">
+            </AppLink>
+            <AppLink to="/achievements" className="btn btn-secondary btn-sm">
               <Award size={15} />
               All Credentials
-            </a>
+            </AppLink>
           </div>
         </div>
 
@@ -115,9 +116,9 @@ export default function SkillsEducation({ education, skills, achievements }) {
                   Education Summary
                 </h2>
               </div>
-              <a href="#/education" className="inline-link">
+              <AppLink to="/education" className="inline-link">
                 Coursework &amp; Details <ArrowRight size={14} />
-              </a>
+              </AppLink>
             </div>
 
             {education.map((edu) => (
@@ -143,9 +144,9 @@ export default function SkillsEducation({ education, skills, achievements }) {
                   Selected Certifications
                 </h2>
               </div>
-              <a href="#/achievements" className="inline-link">
+              <AppLink to="/achievements" className="inline-link">
                 View All ({achievements.length}) <ArrowRight size={14} />
-              </a>
+              </AppLink>
             </div>
 
             {achievements.slice(0, 4).map((cert) => (

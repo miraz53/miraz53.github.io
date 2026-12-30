@@ -12,6 +12,7 @@ import {
   UserCheck,
   X,
 } from 'lucide-react'
+import AppLink from './AppLink'
 import { resolveAssetUrl } from '../utils/assetUrl'
 
 export default function ProjectDetail({ slug, projects }) {
@@ -39,10 +40,10 @@ export default function ProjectDetail({ slug, projects }) {
             <p className="card-text" style={{ marginBottom: '1.5rem' }}>
               The requested project identifier does not match any record in the portfolio.
             </p>
-            <a href="#/projects" className="btn btn-primary btn-sm">
+            <AppLink to="/projects" className="btn btn-primary btn-sm">
               <ArrowLeft size={15} />
               Back to Research &amp; Projects
-            </a>
+            </AppLink>
           </div>
         </div>
       </section>
@@ -56,18 +57,18 @@ export default function ProjectDetail({ slug, projects }) {
     <section className="section page-section">
       <div className="container">
         <div className="page-breadcrumb">
-          <a href="#/" className="inline-link">Home</a>
+          <AppLink to="/" className="inline-link">Home</AppLink>
           <span aria-hidden="true">/</span>
-          <a href="#/projects" className="inline-link">Research &amp; Projects</a>
+          <AppLink to="/projects" className="inline-link">Research &amp; Projects</AppLink>
           <span aria-hidden="true">/</span>
           <span>{project.slug}</span>
         </div>
 
         <div style={{ marginBottom: '1.25rem' }}>
-          <a href="#/projects" className="btn btn-ghost btn-sm">
+          <AppLink to="/projects" className="btn btn-ghost btn-sm">
             <ArrowLeft size={15} />
             All Research &amp; Projects
-          </a>
+          </AppLink>
         </div>
 
         <div className="section-header">
@@ -231,19 +232,19 @@ export default function ProjectDetail({ slug, projects }) {
 
         <div className="project-card-actions" style={{ marginTop: '2.25rem' }}>
           {prevProject ? (
-            <a href={`#/projects/${prevProject.slug}`} className="btn btn-secondary btn-sm">
+            <AppLink to={`/projects/${prevProject.slug}`} className="btn btn-secondary btn-sm">
               <ArrowLeft size={14} />
               Previous: {prevProject.title.slice(0, 34)}...
-            </a>
+            </AppLink>
           ) : (
             <span />
           )}
 
           {nextProject && (
-            <a href={`#/projects/${nextProject.slug}`} className="btn btn-secondary btn-sm">
+            <AppLink to={`/projects/${nextProject.slug}`} className="btn btn-secondary btn-sm">
               Next: {nextProject.title.slice(0, 34)}...
               <ArrowRight size={14} />
-            </a>
+            </AppLink>
           )}
         </div>
       </div>

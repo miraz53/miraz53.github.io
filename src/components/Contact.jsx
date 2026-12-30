@@ -9,6 +9,7 @@ import {
   MapPin,
   Send,
 } from 'lucide-react'
+import AppLink from './AppLink'
 import { resolveAssetUrl } from '../utils/assetUrl'
 import { GitHubGlyph, LinkedInGlyph } from './ResearchVisuals'
 
@@ -131,7 +132,7 @@ export default function Contact({ profile, contactConfig }) {
     <section className="section page-section">
       <div className="container">
         <div className="page-breadcrumb">
-          <a href="#/" className="inline-link">Home</a>
+          <AppLink to="/" className="inline-link">Home</AppLink>
           <span aria-hidden="true">/</span>
           <span>Contact</span>
         </div>

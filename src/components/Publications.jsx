@@ -12,6 +12,7 @@ import {
   RotateCcw,
   Search,
 } from 'lucide-react'
+import AppLink from './AppLink'
 import { resolveAssetUrl } from '../utils/assetUrl'
 
 export default function Publications({ publications, peerReview, orcidUrl }) {
@@ -70,7 +71,7 @@ export default function Publications({ publications, peerReview, orcidUrl }) {
     <section className="section page-section">
       <div className="container">
         <div className="page-breadcrumb">
-          <a href="#/" className="inline-link">Home</a>
+          <AppLink to="/" className="inline-link">Home</AppLink>
           <span aria-hidden="true">/</span>
           <span>Publications</span>
         </div>

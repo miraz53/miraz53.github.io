@@ -8,6 +8,7 @@ import {
   Maximize2,
   X,
 } from 'lucide-react'
+import AppLink from './AppLink'
 import { resolveAssetUrl } from '../utils/assetUrl'
 
 export default function AchievementsPage({ achievements, projects }) {
@@ -60,9 +61,9 @@ export default function AchievementsPage({ achievements, projects }) {
     <section className="section page-section">
       <div className="container">
         <div className="page-breadcrumb">
-          <a href="#/" className="inline-link">Home</a>
+          <AppLink to="/" className="inline-link">Home</AppLink>
           <span aria-hidden="true">/</span>
-          <a href="#/skills" className="inline-link">Skills &amp; Credentials</a>
+          <AppLink to="/skills" className="inline-link">Skills &amp; Credentials</AppLink>
           <span aria-hidden="true">/</span>
           <span>Achievements &amp; Certifications</span>
         </div>

@@ -9,6 +9,7 @@ import {
   MapPin,
   ShieldCheck,
 } from 'lucide-react'
+import AppLink from './AppLink'
 import { resolveAssetUrl } from '../utils/assetUrl'
 import { useAnimatedCounter } from '../utils/hooks'
 import { ResearchThemesGrid } from './ResearchInterests'
@@ -34,7 +35,7 @@ export default function AboutPage({ profile, interests, education, references })
     <section className="section page-section">
       <div className="container">
         <div className="page-breadcrumb">
-          <a href="#/" className="inline-link">Home</a>
+          <AppLink to="/" className="inline-link">Home</AppLink>
           <span aria-hidden="true">/</span>
           <span>About</span>
         </div>
@@ -99,12 +100,12 @@ export default function AboutPage({ profile, interests, education, references })
                 <Download size={15} />
                 Download Academic CV
               </a>
-              <a href="#/projects" className="btn btn-secondary btn-sm">
+              <AppLink to="/projects" className="btn btn-secondary btn-sm">
                 View Projects <ArrowRight size={14} />
-              </a>
-              <a href="#/publications" className="btn btn-ghost btn-sm">
+              </AppLink>
+              <AppLink to="/publications" className="btn btn-ghost btn-sm">
                 Theses &amp; Peer Review
-              </a>
+              </AppLink>
             </div>
           </div>
 
@@ -130,9 +131,9 @@ export default function AboutPage({ profile, interests, education, references })
               ))}
 
               <div style={{ marginTop: '0.85rem' }}>
-                <a href="#/education" className="inline-link">
+                <AppLink to="/education" className="inline-link">
                   View Full Education &amp; Coursework <ArrowRight size={14} />
-                </a>
+                </AppLink>
               </div>
             </div>
 

@@ -12,9 +12,11 @@ import EducationPage from './components/EducationPage'
 import SkillsEducation from './components/SkillsEducation'
 import AchievementsPage from './components/AchievementsPage'
 import PortfolioPage from './components/PortfolioPage'
+import PortfolioDetailPage from './components/PortfolioDetailPage'
 import Contact from './components/Contact'
 import NotFound from './components/NotFound'
 import Footer from './components/Footer'
+import { parseCurrentRoute, routeToHref, subscribeNavigation } from './utils/router'
 
 const ROUTE_META = {
   home: {
@@ -46,6 +48,11 @@ const ROUTE_META = {
     title: 'Cartographic Portfolio | MD. Miraz Hossain',
     description:
       'Visual GIS and remote sensing map gallery featuring Sylhet ECA, Ispahani master plan, urban heat (UTFVI), GIZ climate risk, UAV/RTK, and M.Sc. research plates.',
+  },
+  'portfolio-detail': {
+    title: 'Portfolio Project | MD. Miraz Hossain',
+    description:
+      'Cartographic project case study, institutional credit, study area, data and methods, and plate outputs.',
   },
   publications: {
     title: 'Publications & Peer Review | MD. Miraz Hossain',
@@ -83,25 +90,9 @@ const ROUTE_META = {
   },
 }
 
-function parseRouteFromHash() {
-  const raw = window.location.hash.replace(/^#\/?/, '').trim()
-  const lower = raw.toLowerCase()
-
-  if (!lower || lower === 'home' || lower === 'top') {
-    return { route: 'home', slug: null, raw: '/' }
-  }
-
-  if (lower.startsWith('projects/')) {
-    const slug = raw.slice('projects/'.length).replace(/\/+$/, '')
-    return { route: 'project-detail', slug, raw: `/${raw}` }
-  }
-
-  if (Object.prototype.hasOwnProperty.call(ROUTE_META, lower) && lower !== 'project-detail' && lower !== 'notfound') {
-    return { route: lower, slug: null, raw: `/${lower}` }
-  }
-
-  return { route: 'notfound', slug: null, raw: `/${raw}` }
-}
+const VALID_ROUTES = Object.keys(ROUTE_META).filter(
+  (r) => !['project-detail', 'portfolio-detail', 'notfound'].includes(r)
+)
 
 function getInitialTheme() {
   try {
@@ -115,7 +106,7 @@ function getInitialTheme() {
 
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme)
-  const [routeState, setRouteState] = useState(parseRouteFromHash)
+  const [routeState, setRouteState] = useState(() => parseCurrentRoute(VALID_ROUTES))
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -127,26 +118,47 @@ export default function App() {
   }, [theme])
 
   useEffect(() => {
-    const onHashChange = () => {
-      setRouteState(parseRouteFromHash())
+    return subscribeNavigation(() => {
+      setRouteState(parseCurrentRoute(VALID_ROUTES))
       window.scrollTo({ top: 0, behavior: 'auto' })
-    }
-    window.addEventListener('hashchange', onHashChange)
-    return () => window.removeEventListener('hashchange', onHashChange)
+    })
   }, [])
 
   useEffect(() => {
     const meta = ROUTE_META[routeState.route] || ROUTE_META.home
+    let pageTitle = meta.title
+    let pageDesc = meta.description
+
     if (routeState.route === 'project-detail' && routeState.slug) {
       const matched = portfolioData.projects.find((p) => p.slug === routeState.slug)
-      document.title = matched ? `${matched.title} | MD. Miraz Hossain` : meta.title
-    } else {
-      document.title = meta.title
+      if (matched) {
+        pageTitle = `${matched.title} | MD. Miraz Hossain`
+        pageDesc = matched.summary || pageDesc
+      }
+    } else if (routeState.route === 'portfolio-detail' && routeState.slug) {
+      const matchedWork = portfolioData.portfolioAtlas.works.find((w) => w.id === routeState.slug)
+      if (matchedWork) {
+        pageTitle = `${matchedWork.title} | Portfolio | MD. Miraz Hossain`
+        pageDesc = matchedWork.summary || pageDesc
+      }
     }
+
+    document.title = pageTitle
 
     const descEl = document.querySelector('meta[name="description"]')
     if (descEl) {
-      descEl.setAttribute('content', meta.description)
+      descEl.setAttribute('content', pageDesc)
+    }
+
+    const hrefPath = routeState.route === 'home' ? '/' : routeState.raw
+    const canonicalUrl = `https://mdmirazhossain.com${routeToHref(hrefPath)}`
+    const canonicalEl = document.querySelector('link[rel="canonical"]')
+    if (canonicalEl && routeState.route !== 'notfound') {
+      canonicalEl.setAttribute('href', canonicalUrl)
+    }
+    const ogUrlEl = document.querySelector('meta[property="og:url"]')
+    if (ogUrlEl && routeState.route !== 'notfound') {
+      ogUrlEl.setAttribute('content', canonicalUrl)
     }
   }, [routeState])
 
@@ -180,6 +192,8 @@ export default function App() {
         return <ProjectDetail slug={routeState.slug} projects={portfolioData.projects} />
       case 'portfolio':
         return <PortfolioPage atlas={portfolioData.portfolioAtlas} />
+      case 'portfolio-detail':
+        return <PortfolioDetailPage slug={routeState.slug} atlas={portfolioData.portfolioAtlas} />
       case 'publications':
         return (
           <Publications

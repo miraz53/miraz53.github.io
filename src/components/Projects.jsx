@@ -10,6 +10,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react'
+import AppLink from './AppLink'
 import { resolveAssetUrl } from '../utils/assetUrl'
 
 export default function Projects({ categories, projects }) {
@@ -88,7 +89,7 @@ export default function Projects({ categories, projects }) {
     <section className="section page-section">
       <div className="container">
         <div className="page-breadcrumb">
-          <a href="#/" className="inline-link">Home</a>
+          <AppLink to="/" className="inline-link">Home</AppLink>
           <span aria-hidden="true">/</span>
           <span>Research &amp; Projects</span>
         </div>
@@ -141,10 +142,10 @@ export default function Projects({ categories, projects }) {
               </div>
 
               <div style={{ paddingTop: '0.35rem' }}>
-                <a href={`#/projects/${featuredProject.slug}`} className="btn btn-primary btn-sm">
+                <AppLink to={`/projects/${featuredProject.slug}`} className="btn btn-primary btn-sm">
                   View Complete Research Brief
                   <ArrowRight size={15} />
-                </a>
+                </AppLink>
               </div>
             </div>
 
@@ -343,9 +344,9 @@ export default function Projects({ categories, projects }) {
                 </div>
 
                 <div className="project-card-actions">
-                  <a href={`#/projects/${project.slug}`} className="inline-link">
+                  <AppLink to={`/projects/${project.slug}`} className="inline-link">
                     View Full Details <ArrowRight size={14} />
-                  </a>
+                  </AppLink>
 
                   {project.links &&
                     project.links.map((link) => (

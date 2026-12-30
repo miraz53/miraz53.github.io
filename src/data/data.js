@@ -805,9 +805,32 @@ export const portfolioData = {
         category: 'Sylhet ECA',
         crs: 'EPSG:32646',
         gradient: 'emerald',
-        subtitle: 'Cadastral Plot Superimposition & DoE Buffer Zoning',
+        isGpad: true,
+        creditOrg: 'Geo-Planning for Advanced Development (GPAD) Ltd',
+        partner: 'Joint Venture of NACOM & GPAD Ltd · Department of Environment (DoE)',
+        role: 'MD. Miraz Hossain — GIS Analyst (Cartography & Cadastral Overlays)',
+        timeline: '2026',
+        subtitle: 'Plot-level Bangladesh Survey (BS) Mouza cadastral overlays & 100 m statutory buffer zoning across Sylhet Ecologically Critical Areas',
         summary:
           'Plot-level Bangladesh Survey (BS) Mouza overlays with mandatory 100 m statutory buffers across Lala Khal (289 plots / 317.66 acres) and Sada Pathor–Bholaganj ECAs.',
+        description:
+          'Executed at Geo-Planning for Advanced Development (GPAD) Ltd in joint venture with NACOM for the Department of Environment (DoE), this cartographic initiative aligned historical Bangladesh Survey (BS) Mouza cadastral sheets with field-verified GNSS ECA boundaries and mandatory 100-meter statutory buffer zones across eight ecologically sensitive sites in Sylhet Division.',
+        objectives: [
+          'Georeference legacy BS Mouza cadastral scans into WGS 84 / UTM Zone 46N (EPSG:32646) within sub-plot geometric tolerance.',
+          'Superimpose verified ECA core boundaries and 100 m statutory protection buffers over individual Dag/plot parcels.',
+          'Compile plot-level area and land-tenure attribution tables (Government Khas vs. Private land) for DoE regulatory gazetting.',
+        ],
+        studyAreaText:
+          'Encompasses eight Ecologically Critical Areas across Jaintiapur, Gowainghat, Kanaighat, and Companiganj Upazilas in Sylhet District—highlighting Lala Khal (9 contiguous Mouzas intersecting 289 cadastral plots totaling 317.66 acres) and Sada Pathor–Bholaganj (Kalairag Mouza piedmont boulder beds).',
+        dataMethodsText:
+          'Scanned BS Mouza sheets were spatially rectified using field GNSS control points in QGIS and ArcGIS Pro. Vector Dag polygons were intersected against proposed ECA boundaries and 100 m buffer rings, with Python scripts extracting structured attribute tables summarizing affected parcel counts and acreage.',
+        resultsText:
+          'Delivered 8 production A3 Mouza cadastral plates providing legal parcel-level reference for riverbank setback enforcement, boulder-bed conservation, and sustainable buffer-zone management.',
+        deliverables: [
+          { label: 'Sada Pathor Technical GIS Report (PDF)', url: 'assets/sada_pathor_report.pdf' },
+          { label: 'Compact Portfolio Atlas (PDF)', url: 'assets/geospatial_portfolio.pdf' },
+        ],
+        relatedProjectRoute: '/projects/sylhet-eca-lulc',
         tools: ['QGIS', 'ArcGIS Pro', 'GNSS Boundary', 'Python'],
         images: [
           {
@@ -828,9 +851,32 @@ export const portfolioData = {
         category: 'Sylhet ECA',
         crs: 'EPSG:32646',
         gradient: 'teal',
-        subtitle: '2002–2025 Riverbed Dynamics & Land-Cover Digitization',
+        isGpad: true,
+        creditOrg: 'Geo-Planning for Advanced Development (GPAD) Ltd',
+        partner: 'Joint Venture of NACOM & GPAD Ltd · Department of Environment (DoE)',
+        role: 'MD. Miraz Hossain — GIS Analyst (Multi-Temporal RS & LULC Digitization)',
+        timeline: '2026',
+        subtitle: 'Multi-epoch satellite monitoring (2002–2025) & digitized Land Use / Land Cover baseline inventory',
         summary:
           'Multi-epoch satellite tracking of Sari River channel migration, sediment bar shifts, and 6-class digitized baseline LULC across Sylhet Ecologically Critical Areas.',
+        description:
+          'Prepared under GPAD Ltd’s Sylhet ECA conservation assignment, this study pairs synchronized multi-year historical optical satellite composites (2002–2025) with high-resolution on-screen LULC digitization to quantify riverine geomorphic shifts and land-cover pressure inside ECA cores and buffers.',
+        objectives: [
+          'Track multi-decadal Sari River channel migration, sandbar deposition, and quarrying scars using historical imagery epochs.',
+          'Digitize standardized 6-class baseline LULC layers (Agriculture, Barren/Sandbar, Char, Settlement, Vegetation, Waterbody).',
+          'Tabulate class-by-class acreage within ECA core and 100 m buffer zones to support ecological carrying-capacity assessments.',
+        ],
+        studyAreaText:
+          'Covers the transboundary piedmont river corridors and hillock catchments of Sylhet’s eight ECAs, exemplified by the Lala Khal Sari River bend and Bichanakandi braided pebble channels.',
+        dataMethodsText:
+          'Synchronized historical Google Earth and high-resolution optical satellite epochs onto standardized UTM Zone 46N landscape frames, complemented by manual vector polygon digitization and topology verification in QGIS and ArcGIS Pro.',
+        resultsText:
+          'Produced 16 comparative temporal and LULC plates (Plates 009–024) documenting shoreline migration, boulder extraction footprints, and vegetation cover loss to justify updated statutory boundaries.',
+        deliverables: [
+          { label: 'Sada Pathor Technical GIS Report (PDF)', url: 'assets/sada_pathor_report.pdf' },
+          { label: 'Compact Portfolio Atlas (PDF)', url: 'assets/geospatial_portfolio.pdf' },
+        ],
+        relatedProjectRoute: '/projects/sylhet-eca-lulc',
         tools: ['Google Earth Historical', 'ArcGIS Pro', 'QGIS', 'LULC'],
         images: [
           {
@@ -851,9 +897,31 @@ export const portfolioData = {
         category: 'Sylhet ECA',
         crs: 'EPSG:32646',
         gradient: 'cyan',
-        subtitle: 'Crushing, Soil/Water, FGD & Gazette Demarcation',
+        isGpad: true,
+        creditOrg: 'Geo-Planning for Advanced Development (GPAD) Ltd',
+        partner: 'Joint Venture of NACOM & GPAD Ltd · Department of Environment (DoE)',
+        role: 'MD. Miraz Hossain — GIS Analyst (Field GNSS Mapping & Boundary Audit)',
+        timeline: '2026',
+        subtitle: 'Georeferenced stone-crushing, soil/water sampling, FGD transects & tentative vs. final boundary realignment',
         summary:
           'Georeferenced stone-crushing, soil/water sampling, and community FGD points paired with tentative vs. final statutory ECA boundary realignment verification.',
+        description:
+          'Developed at GPAD Ltd to connect ground-truthed environmental fieldwork with statutory governance. Maps field-collected GNSS coordinates for stone-crushing clusters, soil and surface-water sampling stations, and Focus Group Discussions (FGDs), alongside auditable comparisons between tentative and realigned final ECA borders.',
+        objectives: [
+          'Map field-surveyed stone crushing zones, environmental sampling points, and community consultation (FGD) transects.',
+          'Audit tentative vs. final ECA polygons after Mouza reconciliation and field validation.',
+        ],
+        studyAreaText:
+          'Field survey corridors across Sada Pathor–Bholaganj, Shah Arefin Tila, and all eight Sylhet ECA jurisdictions in Companiganj, Gowainghat, Jaintiapur, and Kanaighat Upazilas.',
+        dataMethodsText:
+          'Imported field GNSS coordinates into ArcGIS Pro over high-resolution satellite basemaps, symbolized pressure indicators by activity type, and ran topological overlay comparisons between draft and final gazette boundary polygons.',
+        resultsText:
+          'Created an auditable cartographic trail demonstrating why boundary realignments were required to capture degraded hillock slopes and crusher-impacted river margins.',
+        deliverables: [
+          { label: 'Sada Pathor Technical GIS Report (PDF)', url: 'assets/sada_pathor_report.pdf' },
+          { label: 'Compact Portfolio Atlas (PDF)', url: 'assets/geospatial_portfolio.pdf' },
+        ],
+        relatedProjectRoute: '/projects/sylhet-eca-lulc',
         tools: ['GNSS Survey', 'ArcGIS Pro', 'Boundary Audit'],
         images: [
           {
@@ -874,9 +942,31 @@ export const portfolioData = {
         category: 'Master Plan & Urban',
         crs: 'EPSG:32646',
         gradient: 'ocean',
-        subtitle: '46.5-Acre Land-Use Allocation & 100-Yr Flood Modeling',
+        isGpad: true,
+        creditOrg: 'Geo-Planning for Advanced Development (GPAD) Ltd',
+        partner: 'Ispahani Abashon Development · GPAD Urban Planning & Hydrology Team',
+        role: 'MD. Miraz Hossain — GIS Analyst (Master Plan Cartography & Flood Mapping)',
+        timeline: '2026',
+        subtitle: '14-plate environmental, hydrological & land-use allocation suite for a 46.5-acre master plan',
         summary:
           'Master plan zoning across 295 plots integrated with F0–F4 flood hazard classes (+5.85 m PWD 100-yr HFL), UAV orthomosaics, and Shitalakshya River hydrology.',
+        description:
+          'Part of a comprehensive 14-plate master-planning cartographic suite delivered at GPAD Ltd for Ispahani Abashon in Rupganj, Narayanganj. Bridges architectural CAD land-use layouts (295 planned plots across 46.53 acres) with UAV orthomosaics, RS Mouza overlays, and national F0–F4 flood-depth modeling.',
+        objectives: [
+          'Integrate CAD master-plan plot geometry and land-use budgets with surveyed UAV orthomosaic and tree/structure inventories (1,477 trees, 506 structures).',
+          'Evaluate flood hazard vulnerability across F0–F4 inundation classes benchmarked to the 100-year High Flood Level (+5.85 m PWD).',
+          'Contextualize site suitability against regional AEZ, seismic, soil, and Shitalakshya River influence buffers.',
+        ],
+        studyAreaText:
+          '46.50-acre planned residential estate located in Amlaba Mouza (J.L. 174), Rupganj Upazila, Narayanganj District, adjacent to N2/N105 corridors and 1.62 km from the Shitalakshya River.',
+        dataMethodsText:
+          'Combined automated Python/GDAL UAV orthomosaic clipping (DEFLATE-compressed GeoTIFFs in EPSG:32646) with CAD land-use polygon integration, elevation contour earthwork modeling (1–12 m), and flood depth classification in ArcGIS Pro.',
+        resultsText:
+          'Delivered 14 publication-grade planning plates guiding minimum plinth/road raising levels, drainage buffering, and environmentally compliant plot allocation.',
+        deliverables: [
+          { label: 'Compact Portfolio Atlas (PDF)', url: 'assets/geospatial_portfolio.pdf' },
+        ],
+        relatedProjectRoute: '/projects',
         tools: ['ArcGIS Pro', 'UAV Orthomosaic', 'CAD Integration', 'Flood HFL'],
         images: [
           {
@@ -897,9 +987,31 @@ export const portfolioData = {
         category: 'Master Plan & Urban',
         crs: 'EPSG:32645',
         gradient: 'indigo',
-        subtitle: '30m Landsat Thermal Variance & Ward Green-Blue Audit',
+        isGpad: true,
+        creditOrg: 'Geo-Planning for Advanced Development (GPAD) Ltd',
+        partner: 'Chapainawabganj & Shibganj Municipal Assessment · GPAD Ltd',
+        role: 'MD. Miraz Hossain — GIS & Remote Sensing Analyst',
+        timeline: '2026',
+        subtitle: '30m Landsat Urban Thermal Field Variance Index (UTFVI) & ward-level green-blue infrastructure audit',
         summary:
           'Landsat C02 T1 L2 Urban Thermal Field Variance Index (UTFVI) and 10m Sentinel-2 indices paired with ward-level rooftop garden, green, and blue space inventories.',
+        description:
+          'Executed at GPAD Ltd as part of a 19-plate municipal climate and green-blue infrastructure assessment covering Chapainawabganj (15 wards) and Shibganj (9 wards). Combines Google Earth Engine thermal and spectral remote sensing with detailed ward-level structural and rooftop-garden GIS inventories.',
+        objectives: [
+          'Quantify intra-urban thermal stress across municipal wards using Landsat 8/9 C02 T1 L2 UTFVI (Nov 2025–Mar 2026).',
+          'Derive 10 m Sentinel-2 NDVI and NDWI maps to delineate vegetation vigor and surface moisture distribution.',
+          'Compile ward-by-ward choropleths quantifying Blue Space %, Green Space %, and Rooftop Garden (RTG) adoption.',
+        ],
+        studyAreaText:
+          'Chapainawabganj Municipality (15 Wards) and Shibganj Municipality (9 Wards) in Rajshahi Division, northwestern Bangladesh (WGS 84 / UTM Zone 45N).',
+        dataMethodsText:
+          'Processed Landsat Collection 2 Level-2 thermal bands and Sentinel-2 Surface Reflectance composites in Google Earth Engine, joined spatial indices with digitized municipal building/green-space polygons in ArcGIS Pro, and styled multi-ward choropleth suites.',
+        resultsText:
+          'Pinpointed high thermal-variance municipal wards lacking canopy and blue-space buffers to guide heat-resilient urban greening and rooftop garden promotion.',
+        deliverables: [
+          { label: 'Compact Portfolio Atlas (PDF)', url: 'assets/geospatial_portfolio.pdf' },
+        ],
+        relatedProjectRoute: '/projects',
         tools: ['Google Earth Engine', 'Landsat 8/9', 'Sentinel-2', 'ArcGIS Pro'],
         images: [
           {
@@ -920,9 +1032,30 @@ export const portfolioData = {
         category: 'Climate & GIZ',
         crs: 'EPSG:3857',
         gradient: 'emerald',
-        subtitle: 'Charghat & Sirajganj Municipal Risk & Advisory GIS',
+        isGpad: true,
+        creditOrg: 'Geo-Planning for Advanced Development (GPAD) Ltd',
+        partner: 'GIZ INCLUDE Program · Sirajganj & Charghat Municipalities',
+        role: 'MD. Miraz Hossain — GIS Specialist (Thematic Proposal & Risk Cartography)',
+        timeline: '2026',
+        subtitle: 'Multi-package municipal planning cartography for waste management, climate-smart agri advisory & vector-borne health risk',
         summary:
           'Thematic planning cartography for GIZ INCLUDE mapping 1,252 ha climate-smart agricultural zoning, AWS sensor nodes, and 18 urban dengue/chikungunya hotspots.',
+        description:
+          'Cartographic deliverables produced at GPAD Ltd supporting GIZ INCLUDE technical proposals across Sirajganj (WP1: 15 wards, 188,528 pop.) and Charghat Municipality (WP2: climate-smart agriculture & WP3: dengue/chikungunya vector risk).',
+        objectives: [
+          'Delineate target agricultural zones (1,252 ha) and candidate Automated Weather Station (AWS) / soil-sensor placement sites in Charghat.',
+          'Map 18 spatial dengue/chikungunya risk hotspots alongside congested drainage corridors for targeted municipal public-health action.',
+        ],
+        studyAreaText:
+          'Charghat Municipality (Rajshahi District) and Sirajganj Municipality (Sirajganj District), Bangladesh.',
+        dataMethodsText:
+          'Synthesized municipal ward boundaries, agricultural zoning polygons, drainage congestion lines, and waste/health node layers in ArcGIS Pro (Web Mercator EPSG:3857 & EPSG:4326) for donor proposal documentation.',
+        resultsText:
+          'Delivered 5 high-clarity work-package maps integrating municipal infrastructure, sensor siting, and climate-health risk clusters into a cohesive spatial planning brief.',
+        deliverables: [
+          { label: 'Compact Portfolio Atlas (PDF)', url: 'assets/geospatial_portfolio.pdf' },
+        ],
+        relatedProjectRoute: '/projects',
         tools: ['ArcGIS Pro', 'Spatial Hotspots', 'Climate Advisory GIS'],
         images: [
           {
@@ -943,9 +1076,30 @@ export const portfolioData = {
         category: 'UAV & Infrastructure',
         crs: 'EPSG:4326',
         gradient: 'blue',
-        subtitle: '131 Drone Flight Grids & 299 GNSS/RTK Control Stations',
+        isGpad: true,
+        creditOrg: 'Geo-Planning for Advanced Development (GPAD) Ltd',
+        partner: 'Chattogram City Corporation (CCC) 21 Priority Canals · GPAD Survey Division',
+        role: 'MD. Miraz Hossain — GIS Analyst (Drone Grid & GNSS/RTK Control Mapping)',
+        timeline: '2026',
+        subtitle: 'UAV photogrammetry flight planning across 131 ~1 km² grids & 299 GNSS/RTK ground control stations',
         summary:
           'UAV photogrammetry planning across 21 urban drainage canals in Chattogram featuring 131 ~1 km² flight grids, airspace buffers, and 299 GNSS/RTK ground control stations.',
+        description:
+          'Executed at GPAD Ltd for the Chattogram City Corporation (CCC) 21-Canal Field Survey and Condition Assessment. Integrates drone survey flight-plan tessellations, airport/restricted airspace buffers, high-voltage obstacle flagging, and 299 RTK ground control point distributions.',
+        objectives: [
+          'Generate 131 structured ~1 km² UAV flight-plan grid blocks covering all 21 priority urban drainage canals.',
+          'Map and verify 299 GNSS/RTK ground control point (GCP) stations alongside airspace restriction buffers and high-voltage corridors.',
+        ],
+        studyAreaText:
+          '21 priority drainage canal corridors spanning Chattogram City Corporation, Bangladesh, including surrounding airport airspace buffer zones.',
+        dataMethodsText:
+          'Constructed flight-grid tessellations, proximity airspace zones, and GNSS/RTK point registries in ArcGIS Pro, paired with compilation of 117 canal-wise cross-section drawings and 299 GCP coordinate tables for the V2.0 Field Survey Report.',
+        resultsText:
+          'Provided the operational spatial flight-planning and geodetic control framework guiding high-accuracy urban drainage photogrammetry and cross-section engineering.',
+        deliverables: [
+          { label: 'Compact Portfolio Atlas (PDF)', url: 'assets/geospatial_portfolio.pdf' },
+        ],
+        relatedProjectRoute: '/projects',
         tools: ['UAV Flight Planning', 'GNSS / RTK', 'ArcGIS Pro'],
         images: [
           {
@@ -966,9 +1120,30 @@ export const portfolioData = {
         category: 'UAV & Infrastructure',
         crs: 'EPSG:32645 / 46',
         gradient: 'violet',
-        subtitle: 'Rangpur Development Authority (119 Mouzas) & Sakhipur Catchment',
+        isGpad: true,
+        creditOrg: 'Geo-Planning for Advanced Development (GPAD) Ltd',
+        partner: 'Rangpur Development Authority (RpDA) / RCC & Regional Consultancy Programs',
+        role: 'MD. Miraz Hossain — Jr. Officer / GIS Analyst',
+        timeline: '2026',
+        subtitle: 'RpDA 119-Mouza urban extension mapping (28,337.86 acres) & Sakhipur 40 km multi-district catchment analysis',
         summary:
           'Regional planning cartography covering RpDA’s 28,337.86-acre proposed extension across 4 upazilas alongside a 5,026.5 km² 40 km multi-district service catchment model.',
+        description:
+          'Produced at GPAD Ltd across multiple national planning, DRR, and infrastructure feasibility assignments—including Rangpur Development Authority (RpDA) / Rangpur City Corporation (RCC) extension cartography, Sakhipur’s 40 km regional service catchment model, Sirajganj flood resilience, and N4 Highway UAV/CAD engineering sheets.',
+        objectives: [
+          'Delineate RpDA’s proposed 28,337.86-acre extension spanning 119 Mouzas across Gangachara, Kaunia, Mithapukur, and Rangpur Sadar.',
+          'Quantify 40 km service-radius coverage (5,026.5 km², 24 upazilas across 5 districts) integrated with BBS 2022 demographic baselines.',
+        ],
+        studyAreaText:
+          'Rangpur Metropolitan Extension (4 Upazilas, 119 Mouzas) and Sakhipur regional catchment spanning 5 districts in central Bangladesh.',
+        dataMethodsText:
+          'Executed spatial administrative joins, geodesic distance catchment buffering (40 km radius), and multi-scale road/mouza cartography in ArcGIS Pro using LGED administrative layers and BBS 2022 census data.',
+        resultsText:
+          'Delivered executive-ready planning maps supporting urban jurisdiction expansion, regional facility catchment sizing, and feasibility reports.',
+        deliverables: [
+          { label: 'Compact Portfolio Atlas (PDF)', url: 'assets/geospatial_portfolio.pdf' },
+        ],
+        relatedProjectRoute: '/projects',
         tools: ['ArcGIS Pro', 'Network & Buffer GIS', 'BBS Demographics'],
         images: [
           {
@@ -989,9 +1164,30 @@ export const portfolioData = {
         category: 'M.Sc. Thesis & ML',
         crs: 'EPSG:32645',
         gradient: 'indigo',
-        subtitle: 'Downscaled SSP2-4.5/5-8.5 Projections & 0–30 cm Soil Constraints',
+        isGpad: false,
+        creditOrg: 'Department of Geography & Environment, Jahangirnagar University',
+        partner: 'Supervised by Prof. Dr. Tanjinul Hoque Mollah, PhD · M.Sc. Thesis Research',
+        role: 'MD. Miraz Hossain — Principal M.Sc. Thesis Researcher',
+        timeline: '2026 – Present',
+        subtitle: 'Downscaled CMIP6 SSP2-4.5 / SSP5-8.5 climate scenarios (2050s & 2080s) coupled with SoilGrids v2.0 & SRDI edaphic constraints',
         summary:
           'M.Sc. thesis spatial predictor suite coupling downscaled CMIP6 multi-GCM temperature/rainfall anomalies (2050s & 2080s) with SoilGrids v2.0 SOC and pH constraints.',
+        description:
+          'Core spatial predictor atlas (Plates 097–112) developed for my ongoing M.Sc. thesis at Jahangirnagar University. Integrates WorldClim v2.1 baseline climate, downscaled CMIP6 multi-model ensembles (SSP2-4.5 & SSP5-8.5 for 2050s and 2080s), SoilGrids v2.0 & SRDI topsoil edaphic grids, ESA WorldCover 10 m LULC, Sentinel-2 indices, and SRTM 30 m terrain hydrology (DEM, Slope, Aspect, TWI).',
+        objectives: [
+          'Harmonize downscaled CMIP6 bioclimatic scenarios and multi-GCM ensembles to 30 m–1 km modeling grids across Barind AEZ 25–27.',
+          'Quantify 0–30 cm edaphic constraints (SOC, pH, Clay/Sand/Silt %) alongside Topographic Wetness Index (TWI) for MaxEnt coupling.',
+        ],
+        studyAreaText:
+          'Barind Tract Agro-Ecological Zones 25 (Level Barind), 26 (High Barind), and 27 (North-Eastern Barind) across northwestern Bangladesh (EPSG:32645).',
+        dataMethodsText:
+          'Processed WorldClim v2.1, CHELSA CMIP6 ensembles (EC-Earth3-Veg, GFDL-ESM4, MPI-ESM1-2-HR), SoilGrids v2.0 rasters, SRDI soil profiles (Empirical Bayesian Kriging), and Sentinel-2/SRTM layers using Python (Rasterio), Google Earth Engine, R, and ArcGIS Pro.',
+        resultsText:
+          'Established a harmonized multi-dimensional climate–soil–terrain spatial predictor atlas ready for ENMeval-tuned MaxEnt crop suitability calibration.',
+        deliverables: [
+          { label: 'Compact Portfolio Atlas (PDF)', url: 'assets/geospatial_portfolio.pdf' },
+        ],
+        relatedProjectRoute: '/projects/barind-cmip6-maxent',
         tools: ['CMIP6', 'WorldClim / CHELSA', 'SoilGrids v2.0', 'Python / R'],
         images: [
           {
@@ -1012,9 +1208,30 @@ export const portfolioData = {
         category: 'M.Sc. Thesis & ML',
         crs: 'EPSG:32645',
         gradient: 'teal',
-        subtitle: 'Cloud-Scale Supervised ML Classification & Urban NDBI',
+        isGpad: false,
+        creditOrg: 'Department of Geography & Environment, Jahangirnagar University',
+        partner: 'M.Sc. Advanced Remote Sensing & Machine Learning Lab (MSGED)',
+        role: 'MD. Miraz Hossain — Graduate Remote Sensing Researcher',
+        timeline: '2026',
+        subtitle: 'Cloud-scale supervised Random Forest LULC classification & 10 m Sentinel-2 spectral indices in Google Earth Engine',
         summary:
           'End-to-end Google Earth Engine supervised Random Forest LULC classification paired with 10m Sentinel-2 spectral indices (NDVI, NDBI, BSI, MNDWI) across Bogura.',
+        description:
+          'Cloud-computing remote sensing study conducted at Jahangirnagar University pairing cloud-free 10 m Sentinel-2 Surface Reflectance composites with supervised Random Forest classification and multi-index landscape diagnostics (NDVI, BSI, NDBI, MNDWI) across Bogura Sadar.',
+        objectives: [
+          'Train and execute a supervised Random Forest classifier in Google Earth Engine across Built-Up, Agriculture, Vegetation, Waterbody, and Barren classes.',
+          'Compute and map 10 m spectral indices (NDVI, Bare Soil Index, NDBI, and MNDWI) to analyze urban expansion vs. agricultural land conversion.',
+        ],
+        studyAreaText:
+          'Bogura Sadar Upazila and surrounding Korotoa River floodplain corridors, Bogura District, Bangladesh (EPSG:32645).',
+        dataMethodsText:
+          'Filtered cloud-free Sentinel-2 SR imagery in Google Earth Engine, stacked reflectance bands with spectral covariates, trained Random Forest ML classifiers, and exported classified rasters for publication-grade layout styling in ArcGIS Pro.',
+        resultsText:
+          'Revealed distinct radial urban growth corridors along major municipal arterials and quantified peri-urban agricultural conversion.',
+        deliverables: [
+          { label: 'Compact Portfolio Atlas (PDF)', url: 'assets/geospatial_portfolio.pdf' },
+        ],
+        relatedProjectRoute: '/projects',
         tools: ['Google Earth Engine', 'Random Forest ML', 'Sentinel-2 SR', 'ArcGIS Pro'],
         images: [
           {
@@ -1035,9 +1252,30 @@ export const portfolioData = {
         category: 'M.Sc. Thesis & ML',
         crs: 'EPSG:32645',
         gradient: 'cyan',
-        subtitle: 'Standard Deviational Ellipses & Time-Series Breakpoints',
+        isGpad: false,
+        creditOrg: 'Department of Geography & Environment, Jahangirnagar University',
+        partner: 'M.Sc. Advanced GIS & Spatial Statistics Research (MSGED 531)',
+        role: 'MD. Miraz Hossain — Graduate Spatial Statistics Researcher',
+        timeline: '2026',
+        subtitle: 'Area-weighted Standard Deviational Ellipses (SDE) across Barind AEZ 25–27 & R BFAST time-series breakpoint modeling',
         summary:
           'Spatial statistical centrography (weighted mean centers and 1-SD/2-SD ellipses) across Barind AEZ 25–27 alongside BFAST time-series structural breakpoint detection.',
+        description:
+          'Combines publication-grade spatial centrography across Barind AEZ 25–27 (MSGED 531) with R-based Breaks For Additive Season and Trend (BFAST) time-series structural breakpoint modeling over Rajshahi (2006–2015) to distinguish seasonal phenology from abrupt landscape transformation.',
+        objectives: [
+          'Compute area-weighted Mean Centers, Median Centers, and 1-SD/2-SD Standard Deviational Ellipses (SDEs) across 5 Sentinel-2 NDVI land-cover regimes.',
+          'Detect pixel-level breakpoint timing and disturbance magnitude across multi-year NDVI time series using R’s BFAST spatial framework.',
+        ],
+        studyAreaText:
+          'Barind Tract AEZ 25–27 (regional & AEZ-stratified centrography) and Rajshahi landscape test site (BFAST time series), northwestern Bangladesh.',
+        dataMethodsText:
+          'Executed 10 m Sentinel-2 Rabi 2023 NDVI classification and weighted centrography ellipse modeling in QGIS/PyQGIS, alongside continuous 2006–2015 Landsat/MODIS NDVI decomposition in R (bfastSpatial).',
+        resultsText:
+          'Demonstrated NW–SE structural orientation of land-cover ellipses aligning with Barind physiographic axes and mapped abrupt disturbance years vs. magnitude in Rajshahi.',
+        deliverables: [
+          { label: 'Compact Portfolio Atlas (PDF)', url: 'assets/geospatial_portfolio.pdf' },
+        ],
+        relatedProjectRoute: '/projects',
         tools: ['PyQGIS / R', 'BFAST', 'Centrography SDE', 'Sentinel-2'],
         images: [
           {
@@ -1058,9 +1296,30 @@ export const portfolioData = {
         category: 'Hydrology & Esri',
         crs: 'EPSG:32645 / 46',
         gradient: 'ocean',
-        subtitle: 'DEM Catchment Modeling & In-Situ Urban Lake Geochemistry',
+        isGpad: false,
+        creditOrg: 'Department of Geography & Environment, Jahangirnagar University',
+        partner: 'M.Sc. Watershed Hydrology & Urban Water Quality Fieldwork',
+        role: 'MD. Miraz Hossain — Graduate Hydrology & Field Researcher',
+        timeline: '2026',
+        subtitle: 'DEM-derived catchment delineation & Strahler networks paired with Hatirjheel Lake in-situ water quality mapping',
         summary:
           'Hydrological flow-accumulation and basin delineation across the Barind Tract paired with georeferenced Hatirjheel Lake multiparameter probe sampling (pH, TDS, EC, Temp).',
+        description:
+          'Pairs digital elevation model (DEM) hydrological watershed modeling in the semi-arid Atrai–Punarbhaba Basin (Barind Tract) with field multiparameter probe water-quality geochemistry mapping across Dhaka’s Hatirjheel Lake.',
+        objectives: [
+          'Model overland flow directions, flow accumulation, Strahler stream orders (1–3), and catchment pour points from conditioned 30 m SRTM DEMs.',
+          'Map georeferenced in-situ aquatic geochemistry measurements (pH 8.4, TDS 322 mg/L, EC 755 µS/cm, Salinity 100 ppm, Temp 24.9 °C) in Hatirjheel Lake.',
+        ],
+        studyAreaText:
+          'Atrai–Punarbhaba Basin (Barind Tract, NW Bangladesh) and Hatirjheel Urban Lake Watershed (Dhaka, Bangladesh).',
+        dataMethodsText:
+          'Applied ArcGIS Spatial Analyst Hydrology toolsets (Fill, Flow Direction, Flow Accumulation, Watershed, Stream Order) on 30 m DEMs, alongside calibrated field multiparameter probe sampling and GIS tabular-spatial integration.',
+        resultsText:
+          'Extracted synthetic hydrographic drainage networks for Barind surface-water harvesting and linked Hatirjheel water-quality profiles directly to stormwater outfall proximity.',
+        deliverables: [
+          { label: 'Compact Portfolio Atlas (PDF)', url: 'assets/geospatial_portfolio.pdf' },
+        ],
+        relatedProjectRoute: '/projects/atrai-punarbhaba-hydro',
         tools: ['ArcGIS Spatial Analyst', 'SRTM 30m DEM', 'Field Probe Assay'],
         images: [
           {
@@ -1081,9 +1340,31 @@ export const portfolioData = {
         category: 'Hydrology & Esri',
         crs: 'ArcGIS Pro',
         gradient: 'blue',
-        subtitle: 'Weighted Urban Heat Vulnerability & 2.5D DSM Solar Radiation',
+        isGpad: false,
+        creditOrg: 'Esri Academy (GIS for Climate Action)',
+        partner: 'Verified Esri Training Certification Portfolio',
+        role: 'MD. Miraz Hossain — Certified GIS for Climate Action Trainee',
+        timeline: 'Mar 2026',
+        subtitle: 'Postcode Urban Heat Risk Index (HRI) weighted overlay & 2.5D DSM annual rooftop solar radiation modeling',
         summary:
           'Esri Climate Action spatial models mapping postcode-level Athens Urban Heat Risk Index alongside building-footprint rooftop solar irradiance potential (kWh/m²) from DSMs.',
+        description:
+          'Applied climate-mitigation and adaptation geospatial models executed during Esri Academy’s 6-week GIS for Climate Action program. Synthesizes multi-criteria urban heat vulnerability in Athens, Greece alongside high-resolution 2.5D Digital Surface Model (DSM) rooftop solar radiation assessment.',
+        objectives: [
+          'Combine Landsat 8 thermal anomalies, ESA WorldCover canopy deficits, and 2024 demographic density into a composite postcode Heat Risk Index.',
+          'Quantify annual solar irradiance (kWh/m²) across 2.5D DSM rooftop footprints while accounting for structural shadow casting.',
+        ],
+        studyAreaText:
+          'Athens Metropolitan Postcodes (Greece) and Glover Park Urban Building Footprints (Washington, D.C.).',
+        dataMethodsText:
+          'Authored normalized raster weighted overlays and custom Arcade expressions in ArcGIS Pro 3.6, and executed Area Solar Radiation modeling over DSM building geometries with time-series irradiance distribution charting.',
+        resultsText:
+          'Identified priority heat-vulnerable postcodes for urban greening and classified optimal residential/commercial rooftops for photovoltaic solar deployment.',
+        deliverables: [
+          { label: 'Verify Esri Certificate ↗', url: 'https://www.esri.com/training/TrainingRecord/Certificate/miraz201353/696f24086c797c1db220e880/-360' },
+          { label: 'Compact Portfolio Atlas (PDF)', url: 'assets/geospatial_portfolio.pdf' },
+        ],
+        relatedProjectRoute: '/projects/athens-heat-risk-index',
         tools: ['ArcGIS Pro 3.6', 'Arcade', 'Area Solar Radiation', 'Landsat 8'],
         images: [
           {

@@ -18,11 +18,12 @@ import {
   User,
 } from 'lucide-react'
 import { resolveAssetUrl } from '../utils/assetUrl'
+import AppLink from './AppLink'
 import { GitHubGlyph, LinkedInGlyph, TopographicBackdrop } from './ResearchVisuals'
 
 const DIRECTORY_CARDS = [
   {
-    href: '#/about',
+    to: '/about',
     code: '01',
     title: 'About & Academic Profile',
     desc: 'Academic trajectory, verified credit metrics, referees, and research orientation.',
@@ -30,7 +31,7 @@ const DIRECTORY_CARDS = [
     Icon: User,
   },
   {
-    href: '#/research',
+    to: '/research',
     code: '02',
     title: 'Research Themes (RI-01–04)',
     desc: 'Climate-edaphic crop modeling, satellite remote sensing, watershed hydrology, and soil biogeochemistry.',
@@ -38,7 +39,7 @@ const DIRECTORY_CARDS = [
     Icon: Microscope,
   },
   {
-    href: '#/projects',
+    to: '/projects',
     code: '03',
     title: 'Research & Projects',
     desc: 'Filterable thesis work, GIS spatial assessments, map figures, and technical reports.',
@@ -46,7 +47,7 @@ const DIRECTORY_CARDS = [
     Icon: Compass,
   },
   {
-    href: '#/publications',
+    to: '/publications',
     code: '04',
     title: 'Publications & Peer Review',
     desc: 'M.Sc. & B.Sc. theses, expandable abstracts, APA citation copy, and Springer Nature peer review.',
@@ -54,7 +55,7 @@ const DIRECTORY_CARDS = [
     Icon: BookOpen,
   },
   {
-    href: '#/experience',
+    to: '/experience',
     code: '05',
     title: 'Professional Experience',
     desc: 'Environment, Disaster & Climate appointments at GPAD Ltd and university leadership.',
@@ -62,7 +63,7 @@ const DIRECTORY_CARDS = [
     Icon: Briefcase,
   },
   {
-    href: '#/skills',
+    to: '/skills',
     code: '06',
     title: 'Education, Skills & Credentials',
     desc: 'Degrees, M.Sc. coursework syllabus, spatial modeling tools, and Esri/Google training.',
@@ -120,11 +121,11 @@ export default function Hero({ profile }) {
             <p className="hero-summary">{profile.summary}</p>
 
             <div className="hero-cta-row">
-              <a href="#/projects" className="btn btn-primary">
+              <AppLink to="/projects" className="btn btn-primary">
                 <Compass size={17} strokeWidth={2} />
                 Explore Research
                 <ArrowRight size={16} strokeWidth={2} />
-              </a>
+              </AppLink>
               <a
                 href={resolveAssetUrl(profile.cvUrl)}
                 target="_blank"
@@ -134,10 +135,10 @@ export default function Hero({ profile }) {
                 <Download size={16} strokeWidth={2} />
                 Download CV
               </a>
-              <a href="#/contact" className="btn btn-ghost">
+              <AppLink to="/contact" className="btn btn-ghost">
                 <Send size={15} strokeWidth={1.9} />
                 Contact
-              </a>
+              </AppLink>
               <button
                 type="button"
                 onClick={handleCopyEmail}
@@ -238,24 +239,24 @@ export default function Hero({ profile }) {
               </p>
             </div>
             <div className="quick-links">
-              <a href="#/portfolio" className="quick-link-pill">
+              <AppLink to="/portfolio" className="quick-link-pill">
                 <Compass size={13} />
                 Map Portfolio
-              </a>
-              <a href="#/education" className="quick-link-pill">
+              </AppLink>
+              <AppLink to="/education" className="quick-link-pill">
                 <GraduationCap size={13} />
                 Education
-              </a>
-              <a href="#/achievements" className="quick-link-pill">
+              </AppLink>
+              <AppLink to="/achievements" className="quick-link-pill">
                 <Layers size={13} />
                 Certifications
-              </a>
+              </AppLink>
             </div>
           </div>
 
           <div className="directory-grid">
-            {DIRECTORY_CARDS.map(({ href, code, title, desc, gradient, Icon }) => (
-              <a key={href} href={href} className={`card card-glow directory-card ${gradient}`}>
+            {DIRECTORY_CARDS.map(({ to, code, title, desc, gradient, Icon }) => (
+              <AppLink key={to} to={to} className={`card card-glow directory-card ${gradient}`}>
                 <div className="directory-top">
                   <div className="icon-box">
                     <Icon size={20} strokeWidth={1.85} />
@@ -267,7 +268,7 @@ export default function Hero({ profile }) {
                 </div>
                 <h3 className="card-title">{title}</h3>
                 <p className="card-text">{desc}</p>
-              </a>
+              </AppLink>
             ))}
           </div>
         </div>

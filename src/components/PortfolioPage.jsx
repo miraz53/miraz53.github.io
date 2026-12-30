@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
+  ArrowRight,
+  Building2,
   ChevronLeft,
   ChevronRight,
   Download,
@@ -11,13 +13,14 @@ import {
   Search,
   X,
 } from 'lucide-react'
+import AppLink from './AppLink'
 import { resolveAssetUrl } from '../utils/assetUrl'
 
 export default function PortfolioPage({ atlas }) {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [searchQuery, setSearchQuery] = useState('')
   const [activePlates, setActivePlates] = useState({})
-  const [lightbox, setLightbox] = useState(null) // { work, plateIndex }
+  const [lightbox, setLightbox] = useState(null)
 
   const filteredWorks = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
@@ -29,6 +32,7 @@ export default function PortfolioPage({ atlas }) {
         work.category,
         work.subtitle,
         work.summary,
+        work.creditOrg,
         work.crs,
         ...work.tools,
         ...work.images.map((im) => `${im.plate} ${im.caption}`),
@@ -39,7 +43,6 @@ export default function PortfolioPage({ atlas }) {
     })
   }, [atlas.works, selectedCategory, searchQuery])
 
-  // Flat list of all visible featured plates for Next/Prev cycling inside lightbox
   const flatPlates = useMemo(() => {
     const items = []
     filteredWorks.forEach((work) => {
@@ -47,7 +50,7 @@ export default function PortfolioPage({ atlas }) {
         items.push({
           workId: work.id,
           workTitle: work.title,
-          category: work.category,
+          creditOrg: work.creditOrg,
           crs: work.crs,
           plateIndex: idx,
           plate: im.plate,
@@ -93,7 +96,7 @@ export default function PortfolioPage({ atlas }) {
     <section className="section page-section">
       <div className="container">
         <div className="page-breadcrumb">
-          <a href="#/" className="inline-link">Home</a>
+          <AppLink to="/" className="inline-link">Home</AppLink>
           <span aria-hidden="true">/</span>
           <span>Portfolio</span>
         </div>
@@ -103,9 +106,8 @@ export default function PortfolioPage({ atlas }) {
             <span className="section-index">CARTOGRAPHIC PORTFOLIO // 13 WORKS · FEATURED PLATES</span>
             <h1 className="page-title">Geospatial &amp; Remote Sensing Portfolio</h1>
             <p className="section-subtitle">
-              Curated cartographic plates (1–2 featured maps per project) spanning Sylhet ECA
-              conservation, urban master planning, GIZ climate risk, UAV/RTK engineering, and
-              Jahangirnagar University M.Sc. research.
+              Select any work below to open its dedicated project page with full study area,
+              objectives, data/methods, results, and GPAD / university attribution.
             </p>
           </div>
 
@@ -131,7 +133,7 @@ export default function PortfolioPage({ atlas }) {
               <input
                 type="search"
                 className="form-input search-input"
-                placeholder="Search maps by project, site, CRS, or tool (e.g. Lala Khal, UTFVI, CMIP6, UAV)..."
+                placeholder="Search maps by project, GPAD, site, CRS, or tool (e.g. Lala Khal, UTFVI, CMIP6, UAV)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Search geospatial portfolio works"
@@ -207,26 +209,30 @@ export default function PortfolioPage({ atlas }) {
                   key={work.id}
                   className={`card card-glow portfolio-card grad-${work.gradient || 'ocean'}`}
                 >
-                  <button
-                    type="button"
-                    className="portfolio-plate-frame"
-                    onClick={() => openLightboxFor(work.id, activeIdx)}
-                    aria-label={`Inspect ${currentImg.caption}`}
-                  >
-                    <img
-                      src={resolveAssetUrl(currentImg.src)}
-                      alt={currentImg.caption}
-                      className="portfolio-plate-img"
-                      loading="lazy"
-                    />
-                    <span className="plate-badge-overlay">
-                      {currentImg.plate}
-                    </span>
-                    <span className="thumb-caption">
+                  <div className="portfolio-plate-wrap">
+                    <AppLink
+                      to={`/portfolio/${work.id}`}
+                      className="portfolio-plate-frame"
+                      aria-label={`Open full project page for ${work.title}`}
+                    >
+                      <img
+                        src={resolveAssetUrl(currentImg.src)}
+                        alt={currentImg.caption}
+                        className="portfolio-plate-img"
+                        loading="lazy"
+                      />
+                      <span className="plate-badge-overlay">{currentImg.plate}</span>
+                    </AppLink>
+                    <button
+                      type="button"
+                      className="thumb-caption thumb-zoom-btn"
+                      onClick={() => openLightboxFor(work.id, activeIdx)}
+                      aria-label={`Zoom ${currentImg.plate}`}
+                    >
                       <Maximize2 size={11} />
                       Zoom Plate
-                    </span>
-                  </button>
+                    </button>
+                  </div>
 
                   {work.images.length > 1 && (
                     <div className="portfolio-dual-strip" aria-label="Featured plates for this work">
@@ -260,10 +266,13 @@ export default function PortfolioPage({ atlas }) {
 
                   <div>
                     <h2 className="card-title" style={{ fontSize: '1.02rem' }}>
-                      {work.title}
+                      <AppLink to={`/portfolio/${work.id}`} className="card-title-link">
+                        {work.title}
+                      </AppLink>
                     </h2>
-                    <p className="project-role" style={{ marginTop: '0.2rem' }}>
-                      {currentImg.caption}
+                    <p className="project-role" style={{ marginTop: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                      <Building2 size={12} />
+                      <span>{work.isGpad ? 'GPAD Ltd' : work.creditOrg}</span>
                     </p>
                   </div>
 
@@ -271,12 +280,18 @@ export default function PortfolioPage({ atlas }) {
                     {work.summary}
                   </p>
 
-                  <div className="tag-list" style={{ marginTop: 'auto' }}>
+                  <div className="tag-list">
                     {work.tools.map((tool) => (
                       <span key={tool} className="tech-tag">
                         {tool}
                       </span>
                     ))}
+                  </div>
+
+                  <div className="project-card-actions" style={{ marginTop: 'auto' }}>
+                    <AppLink to={`/portfolio/${work.id}`} className="inline-link">
+                      View Project Page <ArrowRight size={14} />
+                    </AppLink>
                   </div>
                 </article>
               )
@@ -285,7 +300,6 @@ export default function PortfolioPage({ atlas }) {
         )}
       </div>
 
-      {/* High-Resolution Atlas Lightbox */}
       {activeLightboxItem && (
         <div
           className="modal-backdrop"
@@ -301,7 +315,7 @@ export default function PortfolioPage({ atlas }) {
                   {activeLightboxItem.plate} — {activeLightboxItem.caption}
                 </div>
                 <div className="mono-date">
-                  {activeLightboxItem.workTitle} · {activeLightboxItem.crs}
+                  {activeLightboxItem.creditOrg} · {activeLightboxItem.crs}
                 </div>
               </div>
               <button

@@ -8,6 +8,7 @@ import {
   Satellite,
   Waves,
 } from 'lucide-react'
+import AppLink from './AppLink'
 import { ThemePatternSvg } from './ResearchVisuals'
 
 function ThemeIcon({ type }) {
@@ -80,9 +81,9 @@ export function ResearchThemesGrid({ interests }) {
                   </>
                 )}
               </button>
-              <a href="#/projects" className="inline-link">
+              <AppLink to="/projects" className="inline-link">
                 Related Projects <ArrowRight size={14} />
-              </a>
+              </AppLink>
             </div>
           </article>
         )
@@ -96,7 +97,7 @@ export default function ResearchInterests({ interests }) {
     <section className="section page-section">
       <div className="container">
         <div className="page-breadcrumb">
-          <a href="#/" className="inline-link">Home</a>
+          <AppLink to="/" className="inline-link">Home</AppLink>
           <span aria-hidden="true">/</span>
           <span>Research Interests</span>
         </div>

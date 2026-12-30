@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react'
 import { Download, Menu, Moon, Sun, X, ChevronRight } from 'lucide-react'
+import AppLink from './AppLink'
 import { resolveAssetUrl } from '../utils/assetUrl'
 import { useScrolled } from '../utils/hooks'
 
 export const NAV_LINKS = [
-  { route: 'about', href: '#/about', label: 'About' },
-  { route: 'projects', href: '#/projects', label: 'Research & Projects', matchRoutes: ['projects', 'project-detail', 'research'] },
-  { route: 'portfolio', href: '#/portfolio', label: 'Portfolio' },
-  { route: 'publications', href: '#/publications', label: 'Publications' },
-  { route: 'experience', href: '#/experience', label: 'Experience' },
-  { route: 'skills', href: '#/skills', label: 'Skills', matchRoutes: ['skills', 'education', 'achievements'] },
-  { route: 'contact', href: '#/contact', label: 'Contact' },
+  { route: 'about', to: '/about', label: 'About' },
+  { route: 'projects', to: '/projects', label: 'Research & Projects', matchRoutes: ['projects', 'project-detail', 'research'] },
+  { route: 'portfolio', to: '/portfolio', label: 'Portfolio', matchRoutes: ['portfolio', 'portfolio-detail'] },
+  { route: 'publications', to: '/publications', label: 'Publications' },
+  { route: 'experience', to: '/experience', label: 'Experience' },
+  { route: 'skills', to: '/skills', label: 'Skills', matchRoutes: ['skills', 'education', 'achievements'] },
+  { route: 'contact', to: '/contact', label: 'Contact' },
 ]
 
 export default function Navbar({ name, photoUrl, cvUrl, currentRoute, theme, onToggleTheme }) {
@@ -35,8 +36,8 @@ export default function Navbar({ name, photoUrl, cvUrl, currentRoute, theme, onT
   return (
     <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="container navbar-inner">
-        <a
-          href="#/"
+        <AppLink
+          to="/"
           className={`brand ${currentRoute === 'home' ? 'brand-active' : ''}`}
           aria-label={`${name} Home`}
           aria-current={currentRoute === 'home' ? 'page' : undefined}
@@ -50,7 +51,7 @@ export default function Navbar({ name, photoUrl, cvUrl, currentRoute, theme, onT
             />
           )}
           <span className="brand-text">{name}</span>
-        </a>
+        </AppLink>
 
         <nav className="nav-desktop" aria-label="Primary Navigation">
           <ul className="nav-list">
@@ -58,13 +59,13 @@ export default function Navbar({ name, photoUrl, cvUrl, currentRoute, theme, onT
               const isActive = checkActive(item)
               return (
                 <li key={item.route}>
-                  <a
-                    href={item.href}
+                  <AppLink
+                    to={item.to}
                     className={`nav-link ${isActive ? 'active' : ''}`}
                     aria-current={isActive ? 'page' : undefined}
                   >
                     {item.label}
-                  </a>
+                  </AppLink>
                 </li>
               )
             })}
@@ -107,26 +108,26 @@ export default function Navbar({ name, photoUrl, cvUrl, currentRoute, theme, onT
       {menuOpen && (
         <nav className="nav-mobile" aria-label="Mobile Navigation">
           <div className="container nav-mobile-inner">
-            <a
-              href="#/"
+            <AppLink
+              to="/"
               className={`nav-mobile-link ${currentRoute === 'home' ? 'active' : ''}`}
               onClick={closeMenu}
             >
               <span>Home</span>
               <ChevronRight size={16} />
-            </a>
+            </AppLink>
             {NAV_LINKS.map((item) => {
               const isActive = checkActive(item)
               return (
-                <a
+                <AppLink
                   key={item.route}
-                  href={item.href}
+                  to={item.to}
                   className={`nav-mobile-link ${isActive ? 'active' : ''}`}
                   onClick={closeMenu}
                 >
                   <span>{item.label}</span>
                   <ChevronRight size={16} />
-                </a>
+                </AppLink>
               )
             })}
             <a

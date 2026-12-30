@@ -287,7 +287,7 @@ export default function EducationPage({ education }) {
                               <span className="coursework-year-title">{tmGroup.term}</span>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                                 <span className="mono-date">
-                                  {tmGroup.count} · {tmGroup.totalCredits.toFixed(1)} Cr
+                                  {tmGroup.count} courses · {tmGroup.totalCredits.toFixed(1)} Cr
                                 </span>
                                 <span
                                   className={`mono-badge ${

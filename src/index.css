@@ -273,15 +273,15 @@ button {
   position: sticky;
   top: 0;
   z-index: 120;
-  background: transparent;
+  background: var(--bg-nav-scrolled);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid transparent;
   transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, backdrop-filter 0.25s ease;
 }
 
 .navbar.scrolled {
   background: var(--bg-nav-scrolled);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border-bottom-color: var(--border-subtle);
   box-shadow: var(--shadow-xs);
 }

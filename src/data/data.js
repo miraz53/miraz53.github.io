@@ -50,11 +50,11 @@ export const portfolioData = {
       },
       {
         id: 'projects-count',
-        value: 7,
+        value: 4,
         decimals: 0,
         suffix: '',
         label: 'Research & GIS Projects',
-        sublabel: 'Thesis, LULC, Hydrology & Field Surveys',
+        sublabel: 'Theses, Climate Modeling & Hydrology',
         accent: 'blue',
       },
       {
@@ -203,44 +203,6 @@ export const portfolioData = {
       links: [],
     },
     {
-      id: 'sylhet-eca-lulc',
-      slug: 'sylhet-eca-lulc',
-      title: 'Sylhet Ecologically Critical Area (ECA) & LULC Change Mapping',
-      role: 'Geographic Information Systems Analyst',
-      category: 'GIS & Spatial Analysis',
-      status: 'Completed',
-      year: 2026,
-      timeline: '2026',
-      institution: 'Geo-Planning for Advanced Development (GPAD) Ltd',
-      supervisor: 'GPAD Geospatial Planning Division',
-      studyArea:
-        'Ecologically Critical Areas of Sylhet Division (Bichanakandi, Lalakhal, and Sadapathor Bholaganj), Bangladesh',
-      featured: true,
-      gradient: 'emerald',
-      image: 'assets/sylhet_eca_map.png',
-      summary:
-        'Executed multi-temporal Land Use / Land Cover (LULC) classification and mouza-level boundary cartography across Ecologically Critical Areas in Sylhet from 2000 to 2023.',
-      researchQuestion:
-        'How have vegetative cover, riverine stone beds, surface waterbodies, and human settlements shifted across Sylhet’s Ecologically Critical Areas over 2000–2023?',
-      objectives: [
-        'Delineate official mouza-level boundaries within ecologically sensitive riverine corridors.',
-        'Quantify multi-decadal LULC transitions using cloud-free Landsat and Sentinel time series.',
-        'Produce high-resolution cartographic plates and a formal GIS assessment report.',
-      ],
-      methodology:
-        'Acquired and preprocessed multi-temporal Landsat and Sentinel imagery (2000–2023) in Google Earth Engine; conducted supervised LULC classification and post-classification change detection; designed publication-grade mouza map layouts in ArcGIS Pro and QGIS.',
-      dataSources: [
-        'Landsat & Sentinel Multi-Spectral Archive (2000–2023)',
-        'Mouza Boundary Cadastral Layers',
-      ],
-      tools: ['ArcGIS Pro', 'QGIS', 'Google Earth Engine', 'Landsat', 'Sentinel-2'],
-      findings:
-        'Delivered spatial change inventories and cartographic mouza outputs documenting riverine corridor alterations and settlement encroachment to inform ECA conservation management.',
-      links: [
-        { label: 'Technical GIS Report (PDF)', url: 'assets/sada_pathor_report.pdf' },
-      ],
-    },
-    {
       id: 'npk-leaching-thesis',
       slug: 'npk-leaching-thesis',
       title: 'Leaching Loss of Nutrients (NPK) and Associated Economic Loss in Irrigated Rice',
@@ -274,72 +236,6 @@ export const portfolioData = {
       tools: ['Experimental Design', 'NPK Chemical Assays', 'Soil Hydrology', 'Statistical Analysis'],
       findings:
         'Established empirical nutrient percolation benchmarks connecting excessive irrigation percolation to preventable NPK loss and unnecessary fertilizer expenditure.',
-      links: [],
-    },
-    {
-      id: 'bogura-geology-survey',
-      slug: 'bogura-geology-survey',
-      title: 'Bogura District Engineering & Geotechnical Soil Survey',
-      role: 'Field & Spatial Data Analyst',
-      category: 'Field Assessment',
-      status: 'Completed',
-      year: 2026,
-      timeline: '2026',
-      institution: 'Geo-Planning for Advanced Development (GPAD) Ltd',
-      supervisor: 'GPAD Geotechnical & Spatial Assessment Team',
-      studyArea: 'Bogura District, Rajshahi Division, Bangladesh',
-      featured: false,
-      gradient: 'ocean',
-      summary:
-        'Contributed to a district-scale geotechnical soil profile investigation and spatial synthesis evaluating soil texture, drainage regimes, and foundation suitability metrics.',
-      researchQuestion:
-        'How do subsurface soil profiles and surface drainage characteristics vary across Bogura District for infrastructure and land-use engineering planning?',
-      objectives: [
-        'Collect and verify field borehole/soil profile logs and geotechnical observations.',
-        'Map spatial distribution of soil texture, drainage patterns, and engineering constraints.',
-      ],
-      methodology:
-        'Integrated field soil sampling and laboratory physical characterization with spatial vector/raster overlays in ArcGIS Pro to synthesize district-wide engineering suitability zones.',
-      dataSources: [
-        'GPAD Primary Field Soil & Geological Logs',
-        'District Administrative & Drainage Layers',
-      ],
-      tools: ['ArcGIS Pro', 'Field Soil Survey', 'Laboratory Soil Classification', 'Cartography'],
-      findings:
-        'Compiled an engineering-grade district geological survey report supporting infrastructure siting and drainage mitigation planning.',
-      links: [
-        { label: 'Geological Survey Report (PDF)', url: 'assets/bogura_geology_survey.pdf' },
-      ],
-    },
-    {
-      id: 'georef-map-digitization',
-      slug: 'georef-map-digitization',
-      title: 'Precision Georeferencing & Archival Map Digitization',
-      role: 'Geographic Information Systems Analyst',
-      category: 'GIS & Spatial Analysis',
-      status: 'Completed',
-      year: 2026,
-      timeline: '2026',
-      institution: 'Geo-Planning for Advanced Development (GPAD) Ltd',
-      supervisor: 'GPAD Cartography & GIS Unit',
-      studyArea: 'Regional Municipal & Cadastral Archives, Bangladesh',
-      featured: false,
-      gradient: 'violet',
-      image: 'assets/raw_scanned_map.jpg',
-      summary:
-        'Performed precision spatial rectification, CRS transformation (BTM/UTM), and vector topology digitization to convert physical archival maps into analysis-ready GIS layers.',
-      researchQuestion:
-        'How can distorted historical paper cartographic archives be rectified within minimal RMSE tolerances into topologically clean enterprise geodatabases?',
-      objectives: [
-        'Establish ground control points (GCPs) to rectify scanned physical maps into BTM/UTM projections.',
-        'Digitize vector parcels, drainage, and infrastructure with strict topology rules.',
-      ],
-      methodology:
-        'Applied spline and polynomial spatial transformations in ArcGIS Pro and QGIS with coordinate verification, followed by multi-layer vector digitization and attribute schema standardization.',
-      dataSources: ['Physical Archival Cartographic Scans', 'Reference Satellite Basemaps'],
-      tools: ['ArcGIS Pro', 'QGIS', 'Spatial Rectification', 'UTM / BTM Projections'],
-      findings:
-        'Converted legacy scanned maps into topologically validated vector feature classes ready for urban planning and land-acquisition workflows.',
       links: [],
     },
     {
@@ -926,7 +822,7 @@ export const portfolioData = {
           { label: 'Sada Pathor Technical GIS Report (PDF)', url: 'assets/sada_pathor_report.pdf' },
           { label: 'Compact Portfolio Atlas (PDF)', url: 'assets/geospatial_portfolio.pdf' },
         ],
-        relatedProjectRoute: '/projects/sylhet-eca-lulc',
+        relatedProjectRoute: null,
         tools: ['QGIS', 'ArcGIS Pro', 'GNSS Boundary', 'Python'],
         images: [
           {
@@ -972,7 +868,7 @@ export const portfolioData = {
           { label: 'Sada Pathor Technical GIS Report (PDF)', url: 'assets/sada_pathor_report.pdf' },
           { label: 'Compact Portfolio Atlas (PDF)', url: 'assets/geospatial_portfolio.pdf' },
         ],
-        relatedProjectRoute: '/projects/sylhet-eca-lulc',
+        relatedProjectRoute: null,
         tools: ['Google Earth Historical', 'ArcGIS Pro', 'QGIS', 'LULC'],
         images: [
           {
@@ -1017,7 +913,7 @@ export const portfolioData = {
           { label: 'Sada Pathor Technical GIS Report (PDF)', url: 'assets/sada_pathor_report.pdf' },
           { label: 'Compact Portfolio Atlas (PDF)', url: 'assets/geospatial_portfolio.pdf' },
         ],
-        relatedProjectRoute: '/projects/sylhet-eca-lulc',
+        relatedProjectRoute: null,
         tools: ['GNSS Survey', 'ArcGIS Pro', 'Boundary Audit'],
         images: [
           {

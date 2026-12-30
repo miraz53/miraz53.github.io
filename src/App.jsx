@@ -37,7 +37,7 @@ const ROUTE_META = {
   projects: {
     title: 'Research & Projects | MD. Miraz Hossain',
     description:
-      'Filterable portfolio of GIS modeling, CMIP6 crop suitability, LULC mapping, hydrology, and field surveys.',
+      'Filterable research projects covering CMIP6 crop suitability, soil-water nutrients, urban heat risk, and watershed hydrology.',
   },
   'project-detail': {
     title: 'Project Brief | MD. Miraz Hossain',

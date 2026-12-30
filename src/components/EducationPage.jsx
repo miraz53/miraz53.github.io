@@ -3,8 +3,22 @@ import { ArrowRight, BookOpen, ChevronDown, ChevronUp, GraduationCap, MapPin } f
 import AppLink from './AppLink'
 
 export default function EducationPage({ education }) {
-  const [showCoursework, setShowCoursework] = useState(true)
-  const [courseFilter, setCourseFilter] = useState('All')
+  const [expandedByEdu, setExpandedByEdu] = useState({ 'ju-msc': true, 'ku-bsc': true })
+  const [filterByEdu, setFilterByEdu] = useState({})
+
+  const toggleCoursework = (eduId) => {
+    setExpandedByEdu((prev) => ({
+      ...prev,
+      [eduId]: !(prev[eduId] ?? true),
+    }))
+  }
+
+  const setCourseFilter = (eduId, value) => {
+    setFilterByEdu((prev) => ({
+      ...prev,
+      [eduId]: value,
+    }))
+  }
 
   return (
     <section className="section page-section">
@@ -20,7 +34,7 @@ export default function EducationPage({ education }) {
         <div className="section-header section-header-row">
           <div>
             <span className="section-index">06 // ACADEMIC JOURNEY</span>
-            <h1 className="page-title">Education &amp; Graduate Coursework</h1>
+            <h1 className="page-title">Education &amp; Academic Coursework</h1>
             <p className="section-subtitle">
               Chronological academic progression combining soil-water natural sciences with
               advanced graduate geoinformatics and environmental modeling.
@@ -34,10 +48,28 @@ export default function EducationPage({ education }) {
         <div className="timeline-track">
           {education.map((edu) => {
             const courses = edu.coursework || []
+            const isExpanded = expandedByEdu[edu.id] ?? true
+            const activeFilter = filterByEdu[edu.id] || 'All'
+
+            const statusOptions = ['Completed', 'In Progress', 'Planned'].filter((s) =>
+              courses.some((c) => c.status === s)
+            )
+            const yearOptions = ['1st Year', '2nd Year', '3rd Year', '4th Year'].filter((y) =>
+              courses.some((c) => c.year === y)
+            )
+            const useStatusFilter = statusOptions.length > 1
+            const filterOptions = useStatusFilter
+              ? ['All', ...statusOptions]
+              : yearOptions.length > 1
+                ? ['All', ...yearOptions]
+                : []
+
             const filteredCourses =
-              courseFilter === 'All'
+              activeFilter === 'All'
                 ? courses
-                : courses.filter((c) => c.status === courseFilter)
+                : useStatusFilter
+                  ? courses.filter((c) => c.status === activeFilter)
+                  : courses.filter((c) => c.year === activeFilter)
 
             return (
               <article
@@ -92,41 +124,42 @@ export default function EducationPage({ education }) {
                         type="button"
                         className="inline-link"
                         style={{ border: 'none', background: 'none', padding: 0, cursor: 'pointer' }}
-                        onClick={() => setShowCoursework((prev) => !prev)}
-                        aria-expanded={showCoursework}
+                        onClick={() => toggleCoursework(edu.id)}
+                        aria-expanded={isExpanded}
                       >
                         <BookOpen size={15} />
                         <span>
-                          M.Sc. Coursework Curriculum ({courses.length} Courses · 42 Credits)
+                          {edu.courseworkTitle || `Coursework Curriculum (${courses.length} Courses)`}
                         </span>
-                        {showCoursework ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                        {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
                       </button>
 
-                      {showCoursework && (
-                        <div className="filter-group" role="tablist" aria-label="Filter coursework status">
-                          {['All', ...['Completed', 'In Progress', 'Planned'].filter((s) => courses.some((c) => c.status === s))].map((status) => (
+                      {isExpanded && filterOptions.length > 0 && (
+                        <div className="filter-group" role="tablist" aria-label={`Filter ${edu.degree} coursework`}>
+                          {filterOptions.map((option) => (
                             <button
-                              key={status}
+                              key={option}
                               type="button"
                               role="tab"
-                              aria-selected={courseFilter === status}
-                              className={`filter-btn ${courseFilter === status ? 'active' : ''}`}
-                              onClick={() => setCourseFilter(status)}
+                              aria-selected={activeFilter === option}
+                              className={`filter-btn ${activeFilter === option ? 'active' : ''}`}
+                              onClick={() => setCourseFilter(edu.id, option)}
                             >
-                              {status}
+                              {option}
                             </button>
                           ))}
                         </div>
                       )}
                     </div>
 
-                    {showCoursework && (
+                    {isExpanded && (
                       <div className="course-grid">
                         {filteredCourses.map((course) => (
                           <div key={course.code} className="course-pill">
-                            <div>
+                            <div style={{ minWidth: 0 }}>
                               <div className="mono-label" style={{ color: 'var(--accent-primary)' }}>
                                 {course.code} · {course.credits}
+                                {course.year ? ` · ${course.year}${course.term ? ` (${course.term})` : ''}` : ''}
                               </div>
                               <div style={{ fontWeight: 600, marginTop: '0.15rem' }}>
                                 {course.title}

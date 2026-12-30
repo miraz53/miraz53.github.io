@@ -172,7 +172,7 @@ export const portfolioData = {
       year: 2026,
       timeline: '2026 – Present',
       institution: 'Department of Geography & Environment, Jahangirnagar University',
-      supervisor: 'Prof. Dr. Tanjinul Hoque Mollah, PhD (Proposed Supervisor)',
+      supervisor: 'Prof. Dr. Tanjinul Hoque Mollah, PhD (Supervisor)',
       supervisorUrl: 'https://juniv.edu/teachers/emon',
       studyArea:
         'Barind Tract (AEZ 25: Level Barind, AEZ 26: High Barind, AEZ 27: North-Eastern Barind) across Rajshahi, Naogaon, Chapainawabganj, Dinajpur, Joypurhat, and Bogura, Bangladesh',

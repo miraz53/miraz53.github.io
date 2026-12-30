@@ -3,9 +3,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Building2,
-  Compass,
   Database,
-  ExternalLink,
   FileText,
   Layers,
   MapPin,
@@ -291,43 +289,6 @@ export default function PortfolioDetailPage({ slug, atlas }) {
               <div className="mono-date" style={{ marginTop: '0.5rem', whiteSpace: 'normal' }}>
                 {plate2?.caption}
               </div>
-            </div>
-          </article>
-
-          {/* Project Deliverables & Links */}
-          <article className="card grad-emerald">
-            <h2 className="subsection-heading" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <Compass size={18} style={{ color: 'var(--accent-primary)' }} />
-              Project Deliverables &amp; Related Links
-            </h2>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-              {work.deliverables.map((dl) => {
-                const isExternal = /^https?:/i.test(dl.url)
-                return (
-                  <a
-                    key={dl.label}
-                    href={isExternal ? dl.url : resolveAssetUrl(dl.url)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-primary btn-sm"
-                  >
-                    <FileText size={14} />
-                    {dl.label}
-                    <ExternalLink size={13} />
-                  </a>
-                )
-              })}
-
-              {work.relatedProjectRoute && (
-                <AppLink to={work.relatedProjectRoute} className="btn btn-secondary btn-sm">
-                  View Related Research Brief
-                  <ArrowRight size={14} />
-                </AppLink>
-              )}
-
-              <AppLink to="/contact" className="btn btn-ghost btn-sm">
-                Inquire About This Work
-              </AppLink>
             </div>
           </article>
         </div>

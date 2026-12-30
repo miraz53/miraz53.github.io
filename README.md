@@ -1,6 +1,6 @@
 # Academic Portfolio — MD. Miraz Hossain
 
-A clean, responsive static academic portfolio built with React + Vite for prospective Master's/Ph.D. supervisors and graduate admissions committees.
+A clean, responsive static academic portfolio built with React + Vite for prospective Master's/Ph.D. supervisors and graduate admissions.
 
 ## Quick Customization
 

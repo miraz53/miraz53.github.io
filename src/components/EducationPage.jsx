@@ -103,7 +103,7 @@ export default function EducationPage({ education }) {
 
                       {showCoursework && (
                         <div className="filter-group" role="tablist" aria-label="Filter coursework status">
-                          {['All', 'Completed', 'In Progress', 'Planned'].map((status) => (
+                          {['All', ...['Completed', 'In Progress', 'Planned'].filter((s) => courses.some((c) => c.status === s))].map((status) => (
                             <button
                               key={status}
                               type="button"

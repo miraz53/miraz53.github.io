@@ -169,6 +169,18 @@ export default function ProjectDetail({ slug, projects }) {
                   <div>
                     <div className="mono-label">Supervision / Division</div>
                     <div className="card-text" style={{ fontSize: '0.88rem' }}>{project.supervisor}</div>
+                    {project.supervisorUrl && (
+                      <a
+                        href={project.supervisorUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-link"
+                        style={{ fontSize: '0.82rem', marginTop: '0.25rem' }}
+                      >
+                        Faculty Profile (JU)
+                        <ExternalLink size={12} />
+                      </a>
+                    )}
                   </div>
                 </div>
               )}

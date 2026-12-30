@@ -160,6 +160,20 @@ export default function Projects({ categories, projects }) {
               </span>
               <p className="card-text" style={{ fontSize: '0.86rem' }}>
                 {featuredProject.supervisor}
+                {featuredProject.supervisorUrl && (
+                  <>
+                    {' · '}
+                    <a
+                      href={featuredProject.supervisorUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-link"
+                      style={{ fontSize: '0.82rem' }}
+                    >
+                      Faculty Profile <ExternalLink size={12} />
+                    </a>
+                  </>
+                )}
                 <br />
                 {featuredProject.institution}
               </p>
